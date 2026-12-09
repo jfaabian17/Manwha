@@ -3,104 +3,279 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Experiencia de Cumpleaños</title>
+  <title>Experiencia de Cumpleaños · Azul</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    :root {
+      --bg-top: #eef6ff;
+      --bg-bottom: #dceeff;
+      --card: #ffffff;
+      --ink: #0f2942;
+      --muted: #4b6b88;
+      --blue-main: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #e0f0ff;
+      --blue-border: #c5e1fc;
+      --ok: #0f766e;
+      --shadow: 0 14px 34px rgba(29, 78, 216, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      max-width: 560px;
-      margin: 24px auto;
-      padding: 0 16px 40px;
-      background: #fafafa;
-      color: #18181b;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--ink);
+      padding: 24px 16px 56px;
+      display: flex;
+      justify-content: center;
     }
-    .card {
-      background: #fff;
-      border: 1px solid #e4e4e7;
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+      color: #0b2239;
+      letter-spacing: -0.02em;
+    }
+
+    #progresoText {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .music-box {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+    }
+
+    .music-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .music-toggle {
+      background: var(--blue-soft);
+      color: var(--blue-main);
+      border: 1px solid var(--blue-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .music-embed iframe {
+      width: 100%;
+      height: 80px;
+      border: 0;
       border-radius: 12px;
-      padding: 20px;
+      display: block;
     }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--blue-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue-main);
+      border: 1px solid var(--blue-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
     .question {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
+
     .question-label {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-weight: 600;
-      margin-bottom: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--ink);
     }
+
+    .score-pill {
+      background: var(--blue-soft);
+      color: var(--blue-main);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
     input[type="range"] {
       width: 100%;
+      accent-color: var(--blue-main);
+      cursor: pointer;
     }
+
     .options {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
+
     .opt-btn {
-      padding: 8px 12px;
-      border: 1px solid #d4d4d8;
-      border-radius: 8px;
-      background: #fff;
+      padding: 9px 13px;
+      border: 1px solid var(--blue-border);
+      border-radius: 11px;
+      background: #f8fbff;
+      color: var(--ink);
       cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
     }
+
+    .opt-btn:hover {
+      background: var(--blue-soft);
+    }
+
     .opt-btn.active {
-      background: #18181b;
+      background: var(--blue-main);
       color: #fff;
-      border-color: #18181b;
+      border-color: var(--blue-main);
     }
+
     textarea {
       width: 100%;
-      min-height: 64px;
-      padding: 8px;
-      border: 1px solid #d4d4d8;
-      border-radius: 8px;
+      min-height: 70px;
+      padding: 10px 12px;
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      background: #f8fbff;
+      color: var(--ink);
       font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
     }
+
+    textarea:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--blue-main);
+      background: #fff;
+    }
+
     .nav {
       display: flex;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 20px;
     }
+
     button.primary, button.secondary {
       flex: 1;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid #18181b;
+      padding: 12px 16px;
+      border-radius: 12px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
     }
+
     button.primary {
-      background: #18181b;
+      background: var(--blue-main);
       color: #fff;
+      border: 1px solid var(--blue-main);
     }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--blue-hover);
+    }
+
     button.secondary {
-      background: #fff;
-      color: #18181b;
+      background: var(--blue-soft);
+      color: var(--blue-main);
+      border: 1px solid var(--blue-border);
     }
+
+    button.secondary:hover:not(:disabled) {
+      background: #cfe7ff;
+    }
+
     button:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
+
     .status {
-      margin-top: 10px;
-      font-size: 0.9rem;
+      margin-top: 12px;
+      font-size: 0.88rem;
       min-height: 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .status.ok {
+      color: var(--ok);
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <h1 id="tituloApp">Lista interactiva</h1>
-  <p id="progresoText">Preparando...</p>
+  <div class="container">
+    <header>
+      <h1 id="tituloApp">Tu lista en azul</h1>
+      <p id="progresoText">Preparando...</p>
+    </header>
 
-  <div class="card" id="mainCard">
-    <div class="status">Cargando...</div>
+    <section class="music-box" id="musicBox">
+      <div class="music-header">
+        <span>🎵 Soundtrack mientras eliges</span>
+        <button type="button" class="music-toggle" id="btnToggleMusic">Ocultar reproductor</button>
+      </div>
+      <div class="music-embed" id="musicEmbedWrap"></div>
+    </section>
+
+    <main class="card" id="mainCard">
+      <div class="status">Cargando...</div>
+    </main>
   </div>
 
   <script>
     const SUPABASE_URL = "https://ruetqfjscrsupixkfytk.supabase.co";
     const SUPABASE_KEY = "sb_publishable_DaI-wwbfSjbUTuJl6h-BTQ_P_Hh1Ef7";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Pega aquí el enlace de tu playlist de Spotify (ej. https://open.spotify.com/playlist/...)
+    const SPOTIFY_PLAYLIST_URL = "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M";
 
     let productos = [];
     let calificacionesMap = {};
@@ -117,7 +292,58 @@
     const COMPAT_OPCIONES = ["Sí, encaja bien", "Tengo dudas", "No me sirve"];
     const SIMILAR_OPCIONES = ["No tengo", "Me queda poco", "Ya tengo algo similar"];
 
+    function configurarSpotify() {
+      const wrap = document.getElementById("musicEmbedWrap");
+      const box = document.getElementById("musicBox");
+      const btnToggle = document.getElementById("btnToggleMusic");
+
+      if (!SPOTIFY_PLAYLIST_URL) {
+        box.style.display = "none";
+        return;
+      }
+
+      const embedUrl = convertirAEmbedSpotify(SPOTIFY_PLAYLIST_URL);
+      if (!embedUrl) {
+        box.style.display = "none";
+        return;
+      }
+
+      wrap.innerHTML = `
+        <iframe
+          src="${escapeAttr(embedUrl)}"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Playlist de Spotify"
+        ></iframe>
+      `;
+
+      btnToggle.addEventListener("click", () => {
+        const oculto = wrap.style.display === "none";
+        wrap.style.display = oculto ? "block" : "none";
+        btnToggle.textContent = oculto ? "Ocultar reproductor" : "Mostrar reproductor";
+      });
+    }
+
+    function convertirAEmbedSpotify(url) {
+      try {
+        const parsed = new URL(url.trim());
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        // Soporta /playlist/ID, /album/ID, /track/ID o /intl-es/playlist/ID
+        const tiposValidos = ["playlist", "album", "track", "episode", "show"];
+        const idxTipo = parts.findIndex((p) => tiposValidos.includes(p));
+        if (idxTipo !== -1 && parts[idxTipo + 1]) {
+          const tipo = parts[idxTipo];
+          const id = parts[idxTipo + 1].split("?")[0];
+          return `https://open.spotify.com/embed/${tipo}/${id}?utm_source=generator`;
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    }
+
     async function init() {
+      configurarSpotify();
       const card = document.getElementById("mainCard");
 
       const { data: prodData, error: prodError } = await sb
@@ -157,15 +383,16 @@
       document.getElementById("progresoText").textContent = `${productos.length} productos listos`;
 
       card.innerHTML = `
-        <h2>¡Bienvenida!</h2>
-        <p>
+        <span class="badge">Edición Especial</span>
+        <h2 style="margin:12px 0 10px;">¡Bienvenida!</h2>
+        <p style="color:var(--muted);line-height:1.5;">
           Como no quiero darte algo al azar, armé esta lista con cosas que estuve revisando para ti.
-          Vas a ver cada ítem uno por uno y responderás qué tanto te sirve, qué tanto te gustaría,
+          Verás cada opción una por una y me contarás qué tanto te sirve, qué tanto te gustaría,
           si encaja con tu rutina y si ya tienes algo similar.
         </p>
-        <p>
+        <p style="color:var(--muted);line-height:1.5;">
           Tus respuestas se guardan solas y puedes cerrar y volver cuando quieras.
-          ${respondidos > 0 ? `<br><strong>Ya tienes ${respondidos} respuesta(s) guardada(s).</strong>` : ""}
+          ${respondidos > 0 ? `<br><strong style="color:var(--ink);">Ya tienes ${respondidos} respuesta(s) guardada(s).</strong>` : ""}
         </p>
         <div class="nav">
           <button type="button" class="primary" id="btnEmpezar">OK, empezar</button>
@@ -197,18 +424,18 @@
     function renderTarjeta(prod) {
       const card = document.getElementById("mainCard");
       const imgHtml = prod.imagen_url
-        ? `<img src="${escapeAttr(prod.imagen_url)}" alt="${escapeAttr(prod.nombre)}" style="max-width:100%;max-height:200px;display:block;margin-bottom:14px;border-radius:8px;" onerror="this.style.display='none'" />`
+        ? `<img src="${escapeAttr(prod.imagen_url)}" alt="${escapeAttr(prod.nombre)}" style="max-width:100%;max-height:210px;display:block;margin-bottom:16px;border-radius:14px;border:1px solid var(--blue-border);" onerror="this.style.display='none'" />`
         : "";
 
       card.innerHTML = `
-        <div><strong>${escapeHtml(prod.categoria || "General")}</strong></div>
-        <h2 style="margin:6px 0 12px;">${escapeHtml(prod.nombre)}</h2>
+        <span class="badge">${escapeHtml(prod.categoria || "General")}</span>
+        <h2 style="margin:10px 0 14px;">${escapeHtml(prod.nombre)}</h2>
         ${imgHtml}
 
         <div class="question">
           <div class="question-label">
             <span>1. ¿Qué tanto te sirve?</span>
-            <span id="valUtilidad">${formState.utilidad}/10</span>
+            <span class="score-pill" id="valUtilidad">${formState.utilidad}/10</span>
           </div>
           <input type="range" id="rangeUtilidad" min="1" max="10" value="${formState.utilidad}" />
         </div>
@@ -216,7 +443,7 @@
         <div class="question">
           <div class="question-label">
             <span>2. ¿Qué tanto te gustaría?</span>
-            <span id="valDeseo">${formState.deseo}/10</span>
+            <span class="score-pill" id="valDeseo">${formState.deseo}/10</span>
           </div>
           <input type="range" id="rangeDeseo" min="1" max="10" value="${formState.deseo}" />
         </div>
@@ -241,7 +468,7 @@
 
         <div class="question">
           <div class="question-label"><span>5. Nota extra</span></div>
-          <textarea id="txtNota" placeholder="Opcional...">${escapeHtml(formState.nota)}</textarea>
+          <textarea id="txtNota" placeholder="Tono, textura, detalle o comentario opcional...">${escapeHtml(formState.nota)}</textarea>
         </div>
 
         <div class="nav">
@@ -285,9 +512,12 @@
         } else {
           document.getElementById("progresoText").textContent = "Completado";
           card.innerHTML = `
-            <h2>¡Listo!</h2>
-            <p>Respuestas guardadas.</p>
-            <button type="button" class="secondary" id="btnRevisar">Revisar respuestas</button>
+            <span class="badge">Listo</span>
+            <h2 style="margin:12px 0 8px;">¡Terminaste!</h2>
+            <p style="color:var(--muted);">Todas tus respuestas quedaron guardadas.</p>
+            <div class="nav">
+              <button type="button" class="secondary" id="btnRevisar">Revisar respuestas</button>
+            </div>
           `;
           document.getElementById("btnRevisar").addEventListener("click", () => cargarProducto(0));
         }
@@ -307,7 +537,10 @@
 
     async function guardarActual(productoId) {
       const statusEl = document.getElementById("statusMsg");
-      if (statusEl) statusEl.textContent = "Guardando...";
+      if (statusEl) {
+        statusEl.className = "status";
+        statusEl.textContent = "Guardando...";
+      }
 
       const payload = {
         producto_id: productoId,
@@ -326,12 +559,18 @@
         .single();
 
       if (error) {
-        if (statusEl) statusEl.textContent = `Error al guardar: ${error.message}`;
+        if (statusEl) {
+          statusEl.className = "status";
+          statusEl.textContent = `Error al guardar: ${error.message}`;
+        }
         return false;
       }
 
       calificacionesMap[productoId] = data;
-      if (statusEl) statusEl.textContent = "Guardado.";
+      if (statusEl) {
+        statusEl.className = "status ok";
+        statusEl.textContent = "Guardado ✓";
+      }
       return true;
     }
 
