@@ -3,193 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Experiencia de Cumpleaños ✨</title>
+  <title>Experiencia de Cumpleaños</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --bg: #fff8fa;
-      --card: #ffffff;
-      --ink: #251922;
-      --muted: #6e5968;
-      --accent: #d94e87;
-      --accent-soft: #fde7f0;
-      --border: #f0dce5;
-      --ok: #1f8a5b;
-    }
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px 48px;
-    }
-    .app {
-      width: 100%;
       max-width: 560px;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.6rem;
-    }
-    header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .progress-wrap {
-      background: var(--border);
-      height: 8px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 16px 0 20px;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.25s ease;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      background: #fafafa;
+      color: #18181b;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 10px 30px rgba(217, 78, 135, 0.06);
-    }
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .product-title {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
-    }
-    .product-img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-      display: none;
+      background: #fff;
+      border: 1px solid #e4e4e7;
+      border-radius: 12px;
+      padding: 20px;
     }
     .question {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .question-label {
       display: flex;
       justify-content: space-between;
       font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 8px;
-    }
-    .val-pill {
-      color: var(--accent);
-      font-weight: 700;
+      margin-bottom: 6px;
     }
     input[type="range"] {
       width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
     }
     .options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
     .opt-btn {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
       background: #fff;
-      color: var(--ink);
-      font-weight: 500;
-      font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .opt-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: #18181b;
       color: #fff;
+      border-color: #18181b;
     }
     textarea {
       width: 100%;
-      min-height: 70px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      padding: 10px 12px;
+      min-height: 64px;
+      padding: 8px;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
       font-family: inherit;
-      font-size: 0.92rem;
-      resize: vertical;
     }
     .nav {
       display: flex;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
     button.primary, button.secondary {
       flex: 1;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #18181b;
       cursor: pointer;
-      border: none;
+      font-weight: 600;
     }
     button.primary {
-      background: var(--accent);
+      background: #18181b;
       color: #fff;
     }
     button.secondary {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: #fff;
+      color: #18181b;
     }
     button:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
     .status {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: var(--muted);
+      margin-top: 10px;
+      font-size: 0.9rem;
       min-height: 20px;
-      text-align: center;
-    }
-    .status.ok { color: var(--ok); }
-    .done-box {
-      text-align: center;
-      padding: 16px 0;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>Tu lista, a tu medida ✨</h1>
-      <p>Califica cada opción con calma; tus respuestas se guardan solas.</p>
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
-    </header>
+  <h1>Lista interactiva</h1>
+  <p id="progresoText">Cargando...</p>
 
-    <div class="card" id="mainCard">
-      <div class="status">Cargando productos...</div>
-    </div>
+  <div class="card" id="mainCard">
+    <div class="status">Cargando productos...</div>
   </div>
 
   <script>
@@ -215,26 +120,29 @@
     async function init() {
       const card = document.getElementById("mainCard");
 
-      // Intenta leer productos_publicos; si no existe, usa productos
-      let resProd = await sb.from("productos_publicos").select("id, nombre, categoria, imagen_url").order("id");
-      if (resProd.error) {
-        resProd = await sb.from("productos").select("id, nombre, categoria, imagen_url").order("id");
-      }
+      const { data: prodData, error: prodError } = await sb
+        .from("productos_publicos")
+        .select("id, nombre, categoria, imagen_url")
+        .order("id");
 
-      if (resProd.error) {
-        card.innerHTML = `<div class="status">Error al cargar productos: ${resProd.error.message}</div>`;
+      if (prodError) {
+        card.innerHTML = `<div class="status">Error al cargar productos: ${escapeHtml(prodError.message)}</div>`;
         return;
       }
 
-      productos = resProd.data || [];
+      productos = prodData || [];
       if (productos.length === 0) {
-        card.innerHTML = `<div class="status">Aún no hay productos en la tabla <strong>productos</strong> de Supabase. Agrega al menos uno y recarga.</div>`;
+        document.getElementById("progresoText").textContent = "0 productos";
+        card.innerHTML = `<div class="status">No hay registros en la tabla <strong>productos</strong>. Agrega al menos uno en Supabase y recarga.</div>`;
         return;
       }
 
-      const resCal = await sb.from("calificaciones").select("*");
-      if (!resCal.error && resCal.data) {
-        for (const row of resCal.data) {
+      const { data: calData, error: calError } = await sb
+        .from("calificaciones")
+        .select("*");
+
+      if (!calError && calData) {
+        for (const row of calData) {
           calificacionesMap[row.producto_id] = row;
         }
       }
@@ -255,30 +163,25 @@
         nota: prev?.nota ?? ""
       };
 
-      actualizarProgreso();
+      document.getElementById("progresoText").textContent = `Producto ${idx + 1} de ${productos.length}`;
       renderTarjeta(prod);
-    }
-
-    function actualizarProgreso() {
-      const pct = Math.round(((idx) / productos.length) * 100);
-      document.getElementById("progressBar").style.width = `${pct}%`;
     }
 
     function renderTarjeta(prod) {
       const card = document.getElementById("mainCard");
       const imgHtml = prod.imagen_url
-        ? `<img class="product-img" src="${escapeAttr(prod.imagen_url)}" alt="${escapeAttr(prod.nombre)}" style="display:block;" onerror="this.style.display='none'" />`
+        ? `<img src="${escapeAttr(prod.imagen_url)}" alt="${escapeAttr(prod.nombre)}" style="max-width:100%;max-height:200px;display:block;margin-bottom:14px;border-radius:8px;" onerror="this.style.display='none'" />`
         : "";
 
       card.innerHTML = `
-        <span class="badge">${escapeHtml(prod.categoria || "Favorito")} · ${idx + 1} de ${productos.length}</span>
-        <h2 class="product-title">${escapeHtml(prod.nombre)}</h2>
+        <div><strong>${escapeHtml(prod.categoria || "General")}</strong></div>
+        <h2 style="margin:6px 0 12px;">${escapeHtml(prod.nombre)}</h2>
         ${imgHtml}
 
         <div class="question">
           <div class="question-label">
             <span>1. ¿Qué tanto te sirve?</span>
-            <span class="val-pill" id="valUtilidad">${formState.utilidad} / 10</span>
+            <span id="valUtilidad">${formState.utilidad}/10</span>
           </div>
           <input type="range" id="rangeUtilidad" min="1" max="10" value="${formState.utilidad}" />
         </div>
@@ -286,7 +189,7 @@
         <div class="question">
           <div class="question-label">
             <span>2. ¿Qué tanto te gustaría?</span>
-            <span class="val-pill" id="valDeseo">${formState.deseo} / 10</span>
+            <span id="valDeseo">${formState.deseo}/10</span>
           </div>
           <input type="range" id="rangeDeseo" min="1" max="10" value="${formState.deseo}" />
         </div>
@@ -310,7 +213,7 @@
         </div>
 
         <div class="question">
-          <div class="question-label"><span>5. Nota extra (tono, textura, detalle...)</span></div>
+          <div class="question-label"><span>5. Nota extra</span></div>
           <textarea id="txtNota" placeholder="Opcional...">${escapeHtml(formState.nota)}</textarea>
         </div>
 
@@ -323,12 +226,12 @@
 
       document.getElementById("rangeUtilidad").addEventListener("input", (e) => {
         formState.utilidad = Number(e.target.value);
-        document.getElementById("valUtilidad").textContent = `${formState.utilidad} / 10`;
+        document.getElementById("valUtilidad").textContent = `${formState.utilidad}/10`;
       });
 
       document.getElementById("rangeDeseo").addEventListener("input", (e) => {
         formState.deseo = Number(e.target.value);
-        document.getElementById("valDeseo").textContent = `${formState.deseo} / 10`;
+        document.getElementById("valDeseo").textContent = `${formState.deseo}/10`;
       });
 
       bindOptionGroup("optsCompat", (val) => { formState.compatibilidad = val; });
@@ -353,13 +256,11 @@
         if (idx < productos.length - 1) {
           cargarProducto(idx + 1);
         } else {
-          document.getElementById("progressBar").style.width = "100%";
+          document.getElementById("progresoText").textContent = "Completado";
           card.innerHTML = `
-            <div class="done-box">
-              <h2>¡Listo, terminaste! 🎉</h2>
-              <p>Todas tus respuestas quedaron guardadas.</p>
-              <button type="button" class="secondary" id="btnRevisar">Revisar o cambiar respuestas</button>
-            </div>
+            <h2>¡Listo!</h2>
+            <p>Respuestas guardadas.</p>
+            <button type="button" class="secondary" id="btnRevisar">Revisar respuestas</button>
           `;
           document.getElementById("btnRevisar").addEventListener("click", () => cargarProducto(0));
         }
@@ -379,10 +280,7 @@
 
     async function guardarActual(productoId) {
       const statusEl = document.getElementById("statusMsg");
-      if (statusEl) {
-        statusEl.className = "status";
-        statusEl.textContent = "Guardando...";
-      }
+      if (statusEl) statusEl.textContent = "Guardando...";
 
       const payload = {
         producto_id: productoId,
@@ -401,18 +299,12 @@
         .single();
 
       if (error) {
-        if (statusEl) {
-          statusEl.className = "status";
-          statusEl.textContent = `No se pudo guardar: ${error.message}`;
-        }
+        if (statusEl) statusEl.textContent = `Error al guardar: ${error.message}`;
         return false;
       }
 
       calificacionesMap[productoId] = data;
-      if (statusEl) {
-        statusEl.className = "status ok";
-        statusEl.textContent = "Guardado ✓";
-      }
+      if (statusEl) statusEl.textContent = "Guardado.";
       return true;
     }
 
