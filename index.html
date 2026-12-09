@@ -90,11 +90,11 @@
   </style>
 </head>
 <body>
-  <h1>Lista interactiva</h1>
-  <p id="progresoText">Cargando...</p>
+  <h1 id="tituloApp">Lista interactiva</h1>
+  <p id="progresoText">Preparando...</p>
 
   <div class="card" id="mainCard">
-    <div class="status">Cargando productos...</div>
+    <div class="status">Cargando...</div>
   </div>
 
   <script>
@@ -126,6 +126,7 @@
         .order("id");
 
       if (prodError) {
+        document.getElementById("progresoText").textContent = "Error de conexión";
         card.innerHTML = `<div class="status">Error al cargar productos: ${escapeHtml(prodError.message)}</div>`;
         return;
       }
@@ -147,7 +148,33 @@
         }
       }
 
-      cargarProducto(0);
+      mostrarBienvenida();
+    }
+
+    function mostrarBienvenida() {
+      const card = document.getElementById("mainCard");
+      const respondidos = Object.keys(calificacionesMap).length;
+      document.getElementById("progresoText").textContent = `${productos.length} productos listos`;
+
+      card.innerHTML = `
+        <h2>¡Bienvenida!</h2>
+        <p>
+          Como no quiero darte algo al azar, armé esta lista con cosas que estuve revisando para ti.
+          Vas a ver cada ítem uno por uno y responderás qué tanto te sirve, qué tanto te gustaría,
+          si encaja con tu rutina y si ya tienes algo similar.
+        </p>
+        <p>
+          Tus respuestas se guardan solas y puedes cerrar y volver cuando quieras.
+          ${respondidos > 0 ? `<br><strong>Ya tienes ${respondidos} respuesta(s) guardada(s).</strong>` : ""}
+        </p>
+        <div class="nav">
+          <button type="button" class="primary" id="btnEmpezar">OK, empezar</button>
+        </div>
+      `;
+
+      document.getElementById("btnEmpezar").addEventListener("click", () => {
+        cargarProducto(0);
+      });
     }
 
     function cargarProducto(nuevoIdx) {
