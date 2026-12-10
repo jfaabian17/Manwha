@@ -29,6 +29,7 @@
       margin: 0;
       min-height: 100vh;
       background-image:
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%),
         url("./Img/Back.jpg");
       background-size: cover;
       background-position: center;
@@ -41,8 +42,39 @@
     }
 
     .container {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 580px;
+    }
+
+    /* jinx y ekko xy */
+    .personaje-lado {
+      position: fixed;
+      max-height: 75vh;
+      max-width: 24vw;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    /* jinx y ekko xy */
+    .personaje-izq {
+      left: 16px;
+      bottom: 0;
+    }
+
+    /* jinx y ekko xy */
+    .personaje-der {
+      right: 16px;
+      bottom: 0;
+    }
+
+    @media (max-width: 1100px) {
+      .personaje-lado {
+        display: none;
+      }
     }
 
     header {
@@ -256,6 +288,10 @@
   </style>
 </head>
 <body>
+  <!-- jinx y ekko -->
+  <img class="personaje-lado personaje-izq" src="./Img/Jinx.png" alt="" aria-hidden="true" />
+  <img class="personaje-lado personaje-der" src="./Img/Isha.png" alt="" aria-hidden="true" />
+
   <div class="container">
     <header>
       <h1 id="tituloApp"></h1>
