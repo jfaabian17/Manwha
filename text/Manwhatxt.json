@@ -1,0 +1,40 @@
+{
+  "tituloApp": "Tu lista en azul",
+  "subtituloMusica": "Soundtrack mientras eliges",
+  "bienvenida": {
+    "badge": "Edición Especial",
+    "titulo": "¡Bienvenida!",
+    "parrafo1": "Como no quiero darte algo al azar, armé esta lista con cosas que estuve revisando para ti. Verás cada opción una por una y me contarás qué tanto te sirve, qué tanto te gustaría, si encaja con tu rutina y si ya tienes algo similar.",
+    "parrafo2": "Tus respuestas se guardan solas y puedes cerrar y volver cuando quieras.",
+    "botonEmpezar": "OK, empezar"
+  },
+  "preguntas": {
+    "utilidad": "¿Qué tanto te sirve?",
+    "deseo": "¿Qué tanto te gustaría?",
+    "compatibilidad": "¿Es compatible con tu rutina?",
+    "similar": "¿Tienes algo similar en casa?",
+    "nota": "Nota extra",
+    "placeholderNota": "Tono, textura, detalle o comentario opcional..."
+  },
+  "opcionesCompatibilidad": [
+    "Sí, encaja bien",
+    "Tengo dudas",
+    "No me sirve"
+  ],
+  "opcionesSimilar": [
+    "No tengo",
+    "Me queda poco",
+    "Ya tengo algo similar"
+  ],
+  "botones": {
+    "anterior": "Anterior",
+    "siguiente": "Guardar y siguiente",
+    "terminar": "Guardar y terminar",
+    "revisar": "Revisar respuestas"
+  },
+  "final": {
+    "badge": "Listo",
+    "titulo": "¡Terminaste!",
+    "mensaje": "Todas tus respuestas quedaron guardadas."
+  }
+}
