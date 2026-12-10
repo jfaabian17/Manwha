@@ -3,37 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="docTitle"></title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title id="pageTitle">Para mi princesa :3</title>
   <link rel="stylesheet" href="./css/texto.css" />
   <link rel="stylesheet" href="./css/imagenes.css" />
+  <script src="./js/app.js" defer></script>
 </head>
 <body>
-  <!-- jinx e isha -->
-  <img class="personaje-lado personaje-izq" src="./Img/Jinx.png" alt="" aria-hidden="true" />
-  <img class="personaje-lado personaje-der" src="./Img/Isha.png" alt="" aria-hidden="true" />
+  <!-- Personajes laterales -->
+  <img class="personaje-lado personaje-izq" src="./Img/Jinx.png" alt="Jinx" />
+  <img class="personaje-lado personaje-der" src="./Img/Isha.png" alt="Isha" />
 
-  <div class="container">
+  <!-- Capa oscura 90% y texto central al pasar el cursor por personajes -->
+  <div class="overlay-personaje" id="overlayPersonaje" aria-hidden="true"></div>
+  <div class="texto-personaje-centro" id="textoPersonajeCentro" aria-live="polite"></div>
+
+  <main class="container">
     <header>
-      <h1 id="tituloApp"></h1>
+      <h1 id="tituloApp">El regalo de mi princesa</h1>
       <p id="progresoText"></p>
     </header>
 
-    <section class="music-box" id="musicBox">
+    <section class="music-box" aria-label="Reproductor de música">
       <div class="music-header">
-        <span id="subtituloMusica"></span>
-        <button type="button" class="music-toggle" id="btnToggleMusic"></button>
+        <span id="musicaTitulo">♫ :3</span>
+        <button type="button" id="toggleMusicBtn" class="music-toggle">ShuShu</button>
       </div>
-      <div class="music-embed" id="musicEmbedWrap"></div>
+      <div id="musicEmbed" class="music-embed">
+        <!-- Aquí puedes poner tu <iframe src="https://open.spotify.com/embed/..." ...></iframe> si lo tienes fijo -->
+      </div>
     </section>
 
-    <main class="card" id="mainCard"></main>
-  </div>
-
-  <script src="./js/app.js" defer></script>
-<div class="personaje-wrap personaje-izq">
-</div>
-<div class="personaje-wrap personaje-der">
-</div>
+    <section id="mainCard" class="card"></section>
+    <div id="statusText" class="status" role="status" aria-live="polite"></div>
+  </main>
 </body>
 </html>

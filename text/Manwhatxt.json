@@ -11,11 +11,12 @@
     "progresoProducto": "Producto {actual} de {total}, mi amor",
     "completado": "Completado, mi amor"
   },
-  "musica": {
+"musica": {
     "subtitulo": ":3",
     "ocultar": "ShuShu",
     "mostrar": "I love You",
-    "tituloIframe": "Playlist para ti mi princesa"
+    "tituloIframe": "Playlist para ti mi princesa",
+    "spotifyUrl": "https://open.spotify.com/embed/playlist/3CjUcImhqtixRWPey4GAyR"
   },
   "estados": {
     "cargando": "Conectando con sara.exe...",
@@ -63,5 +64,9 @@
     "badge": "Listo mi amor",
     "titulo": "¡Terminaste jeje!",
     "mensaje": "Todas tus respuestas quedaron guardadas y han sido escuchadas. Porque a mí me importas tú."
+  },
+  "personajes": {
+    "jinx": "¡No toques los explosivos! Aunque si es para ella, se perdona.",
+    "isha": "Isha está cuidando todo por aquí... ¿qué te parece este detalle?"
   }
 }

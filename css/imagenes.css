@@ -22,8 +22,10 @@
   right: 16px;
 }
 
+/* Sube el personaje sobre la capa oscura del 90% al pasar el cursor */
 .personaje-lado:hover {
   transform: scale(1.15);
+  z-index: 11;
 }
 
 @media (max-width: 1100px) {
@@ -32,7 +34,49 @@
   }
 }
 
-/* Fotos de productos en la tarjeta */
+/* Capa oscura 90% detrás del personaje activo y del texto central */
+.overlay-personaje {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 10;
+}
+
+.overlay-personaje.activo {
+  opacity: 1;
+}
+
+/* Texto nuevo desde Manwhatxt.json en el centro de la pantalla */
+.texto-personaje-centro {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  max-width: min(540px, 85vw);
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: rgba(15, 41, 66, 0.92);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  color: #ffffff;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 12;
+}
+
+.texto-personaje-centro.activo {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Contenedor y zoom del 20% para imágenes de productos */
 .contenedor-imagen {
   overflow: hidden;
   display: block;
