@@ -191,9 +191,10 @@ function renderTarjeta(prod) {
   const opsSimilar = txt.opcionesSimilar || [];
   const categoriaTexto = prod.categoria || t("preguntas.categoriaPorDefecto");
 
-  const imgHtml = prod.imagen_url
-    ? `<img src="${escapeAttr(prod.imagen_url)}" alt="${escapeAttr(prod.nombre)}" style="max-width:100%;max-height:210px;display:block;margin-bottom:16px;border-radius:14px;border:1px solid var(--blue-border);" onerror="this.style.display='none'" />`
+    const imgHtml = prod.imagen_url
+    ? `<div class="contenedor-imagen"><img src="${escapeAttr(prod.imagen_url)}" alt="${escapeAttr(prod.nombre)}" class="imagen-zoom" onerror="this.parentElement.style.display='none'" /></div>`
     : "";
+    
 
   const textoBotonNext = idx === productos.length - 1 ? t("botones.terminar") : t("botones.siguiente");
 

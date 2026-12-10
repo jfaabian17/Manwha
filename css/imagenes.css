@@ -1,0 +1,57 @@
+/* Personajes laterales fijos */
+.personaje-lado {
+  position: fixed;
+  bottom: 0;
+  max-height: 75vh;
+  max-width: 24vw;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  z-index: 1;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  transform: scale(1);
+  transform-origin: bottom center;
+  transition: transform 0.2s ease;
+}
+
+.personaje-izq {
+  left: 16px;
+}
+
+.personaje-der {
+  right: 16px;
+}
+
+.personaje-lado:hover {
+  transform: scale(1.15);
+}
+
+@media (max-width: 1100px) {
+  .personaje-lado {
+    display: none;
+  }
+}
+
+/* Fotos de productos en la tarjeta */
+.contenedor-imagen {
+  overflow: hidden;
+  display: block;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--blue-border);
+  max-width: 100%;
+  max-height: 210px;
+}
+
+.imagen-zoom {
+  transition: transform 0.3s ease;
+  display: block;
+  max-width: 100%;
+  max-height: 210px;
+  object-fit: contain;
+  transform-origin: center center;
+}
+
+.imagen-zoom:hover {
+  transform: scale(1.2);
+}

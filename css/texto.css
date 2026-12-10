@@ -40,35 +40,6 @@ body {
   max-width: 580px;
 }
 
-/* jinx e isha xy */
-.personaje-lado {
-  position: fixed;
-  max-height: 75vh;
-  max-width: 24vw;
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 1;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
-}
-
-/* jinx e isha xy */
-.personaje-izq {
-  left: 16px;
-  bottom: 0;
-}
-
-/* jinx e isha xy */
-.personaje-der {
-  right: 16px;
-  bottom: 0;
-}
-
-@media (max-width: 1100px) {
-  .personaje-lado {
-    display: none;
-  }
-}
-
 header {
   text-align: center;
   margin-bottom: 18px;
@@ -88,24 +59,13 @@ h1 {
   font-weight: 500;
 }
 
-img {
-  transition: transform 0.18s ease !important;
-  transform-origin: center !important;
-}
-
-img:hover {
-  transform: scale(1.2) !important;
-  position: relative;
-  z-index: 3;
-}
-
 button {
   transition: transform 0.18s ease, background-color 0.15s ease;
   transform-origin: center;
 }
 
 button:not(:disabled):hover {
-  transform: scale(1.2);
+  transform: scale(1.1);
   position: relative;
   z-index: 3;
 }
