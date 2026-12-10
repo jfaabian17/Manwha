@@ -1,20 +1,47 @@
 {
-  "tituloApp": "Tu lista en azul",
-  "subtituloMusica": "Soundtrack mientras eliges",
+  "meta": {
+    "tituloPestana": "Experiencia de Cumpleaños · Azul"
+  },
+  "header": {
+    "tituloApp": "Tu lista en azul",
+    "preparando": "Preparando...",
+    "errorConexion": "Error de conexión",
+    "sinProductos": "0 productos",
+    "productosListos": "{total} productos listos",
+    "progresoProducto": "Producto {actual} de {total}",
+    "completado": "Completado"
+  },
+  "musica": {
+    "subtitulo": "Soundtrack mientras eliges",
+    "ocultar": "Ocultar reproductor",
+    "mostrar": "Mostrar reproductor",
+    "tituloIframe": "Playlist de Spotify"
+  },
+  "estados": {
+    "cargando": "Cargando...",
+    "errorCargarProductos": "Error al cargar productos: {error}",
+    "tablaVacia": "No hay registros en la tabla de productos. Agrega al menos uno y recarga.",
+    "guardando": "Guardando...",
+    "errorGuardar": "Error al guardar: {error}",
+    "guardadoOk": "Guardado ✓"
+  },
   "bienvenida": {
     "badge": "Edición Especial",
     "titulo": "¡Bienvenida!",
     "parrafo1": "Como no quiero darte algo al azar, armé esta lista con cosas que estuve revisando para ti. Verás cada opción una por una y me contarás qué tanto te sirve, qué tanto te gustaría, si encaja con tu rutina y si ya tienes algo similar.",
     "parrafo2": "Tus respuestas se guardan solas y puedes cerrar y volver cuando quieras.",
+    "respuestasGuardadas": "Ya tienes {cantidad} respuesta(s) guardada(s).",
     "botonEmpezar": "OK, empezar"
   },
   "preguntas": {
+    "categoriaPorDefecto": "General",
     "utilidad": "¿Qué tanto te sirve?",
     "deseo": "¿Qué tanto te gustaría?",
     "compatibilidad": "¿Es compatible con tu rutina?",
     "similar": "¿Tienes algo similar en casa?",
     "nota": "Nota extra",
-    "placeholderNota": "Tono, textura, detalle o comentario opcional..."
+    "placeholderNota": "Tono, textura, detalle o comentario opcional...",
+    "formatoPuntaje": "{valor}/10"
   },
   "opcionesCompatibilidad": [
     "Sí, encaja bien",
