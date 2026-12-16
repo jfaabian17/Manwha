@@ -133,16 +133,16 @@ const TEXTOS = {
     spotifyUrl: CONFIG.spotifyUrlFallback
   },
   personajes: {
-    eren: "Porque nací en este mundo.",
-    armin: "Agua en llamas, tierras de hielo, campos de arena... El que vea esas cosas será la persona más libre del mundo.",
-    jinx: "Pensé que tal vez podrías quererme como antes. Aunque soy... diferente.",
+    eren: "No importa qué tan cruel sea este mundo, siempre habrá algo hermoso por lo que vale la pena seguir.",
+    armin: "Mientras sigamos vivos, siempre hay esperanza.",
+    jinx: "A veces, las cosas más ruidosas son las que más se sienten.",
     isha: ":3",
-    meliodas: "No importa qué mentiras digas, no puedes engañar a tu propio corazón.",
-    ban: "¿De qué me sirve ser inmortal si no puedo proteger lo que más me importa?",
-    tanjiro: "No importa cuántas veces caigas, mientras sigas levantándote, nunca habrás perdido.",
+    meliodas: "Pase lo que pase, siempre estaré ahí para ti.",
+    ban: "Incluso los que parecen despreocupados guardan lo mejor para los suyos.",
+    tanjiro: "Deseo de corazón que tu camino esté lleno de días felices.",
     shinobu: "La luna es hermosa, ¿no crees?",
-    taeju: "Feliz cumpleaños, princesa. Hoy pide el deseo que quieras.",
-    yun: "Que este nuevo año te traiga solo días bonitos y mucha calma :3"
+    taeju: "quiero que vivas porque crees que vivir no esta tan mal ... \n ... y yo estaré ahí para ocuparme de cualquier cosa que te cause problemas.",
+    yun: "Me gusta mi vida porque tú estás en ella… porque sé que me amas más de lo que yo me amo, y así como me amas yo también te amo."
   }
 };
 
