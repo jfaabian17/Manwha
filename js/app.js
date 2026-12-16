@@ -4,7 +4,6 @@
 const CONFIG = {
   supabaseUrl: "https://ruetqfjscrsupixkfytk.supabase.co",
   supabaseKey: "sb_publishable_DaI-wwbfSjbUTuJl6h-BTQ_P_Hh1Ef7",
-  rutaJsonTextos: "./text/manwhatxt.json",
   spotifyUrlFallback: "https://open.spotify.com/embed/playlist/3CjUcImhqtixRWPey4GAyR?utm_source=generator&theme=0"
 };
 
@@ -29,8 +28,108 @@ const DB = {
   }
 };
 
+// ==========================================
+// 2. TODOS LOS TEXTOS DE LA WEB
+// ==========================================
+const TEXTOS = {
+  meta: {
+    tituloPestana: "Para mi princesa :3"
+  },
+  header: {
+    tituloApp: "El regalo de mi princesa",
+    sinProductos: "0 productos",
+    productosListos: "{total} productos listos, mi amor",
+    progresoProducto: "Producto {actual} de {total}, mi amor",
+    completado: "Completado, mi amor"
+  },
+  hub: {
+    headerPill: "Menú principal :3",
+    badge: "Home",
+    titulo: "Elige a dónde ir, mi princesa",
+    descripcion: "Aquí iré agregando tus sorpresas y secciones especiales. Puedes entrar a cualquiera cuando quieras.",
+    volver: "← Volver al inicio",
+    sub1Titulo: "✨ Línea de Skin Care",
+    sub1Desc: "Califica tus productos favoritos y cuéntame cuáles te sirven más.",
+    sub2Titulo: "🎀 Sub 2",
+    sub2Desc: "Espacio reservado para la segunda sorpresa.",
+    sub2Badge: "Próximamente",
+    sub3Titulo: "🌙 Sub 3",
+    sub3Desc: "Espacio reservado para la tercera sorpresa.",
+    sub3Badge: "Próximamente"
+  },
+  sub2: {
+    badge: "Sub 2",
+    titulo: "Subpágina 2",
+    mensaje: "Aquí irá el contenido de tu segunda sección. Cuando quieras programarla, solo la armamos aquí mismo."
+  },
+  sub3: {
+    badge: "Sub 3",
+    titulo: "Subpágina 3",
+    mensaje: "Aquí irá el contenido de tu tercera sección. Lista para llenarla con lo que se te ocurra."
+  },
+  musica: {
+    subtitulo: ":3",
+    ocultar: "ShuShu",
+    mostrar: "I love You",
+    tituloIframe: "Playlist para ti mi princesa",
+    spotifyUrl: CONFIG.spotifyUrlFallback
+  },
+  estados: {
+    cargando: "Conectando con sara.exe...",
+    guardando: "Guardando sara.exe...",
+    guardadoOk: "Guardado mi amor ✓",
+    tablaVacia: "No hay productos en la tabla de Supabase."
+  },
+  bienvenida: {
+    badge: "For you",
+    titulo: "¡Bienvenida mi Princesa!",
+    parrafo1: "Hola, tal vez yo no sea el mejor decorando o escribiendo, pero sé escucharte y hacerte sentir especial. Porque si este regalo no va a ser una sorpresa, lo haré tu mejor experiencia: una donde veas cuánto te aprecio, cuánto me importas y cómo, aunque no lo parezca, sí te pongo atención. Porque el que quiere puede, y aunque yo nunca podría darte un bonito detalle como los demás, yo quiero darte algo único que te recuerde a mí toda la vida, y eso es más que suficiente. Porque mis regalos no los podrá copiar nadie, princesa.",
+    parrafo2: "Tus respuestas se guardan al avanzar y puedes cerrar y volver cuando quieras, mi amor.",
+    respuestasGuardadas: "Ya tienes {cantidad} respuesta(s) guardada(s).",
+    botonEmpezar: ":3",
+    botonContinuar: "Continuar donde quedaste"
+  },
+  preguntas: {
+    categoriaPorDefecto: "General",
+    utilidad: "¿Qué tanto te sirve?",
+    deseo: "¿Qué tanto te gustaría?",
+    compatibilidad: "¿Es compatible con tu rutina?",
+    similar: "¿Tienes algo similar en casa?",
+    nota: "Nota extra",
+    placeholderNota: "Tono, textura, detalle o comentario opcional...",
+    formatoPuntaje: "{valor}/10"
+  },
+  opcionesCompatibilidad: [
+    "Sí, encaja bien",
+    "Tengo dudas",
+    "No me sirve"
+  ],
+  opcionesSimilar: [
+    "No tengo",
+    "Me queda poco",
+    "Ya tengo algo similar"
+  ],
+  botones: {
+    anterior: "Anterior",
+    siguiente: "Guardar y siguiente",
+    terminar: "Guardar y terminar",
+    saltar: "No me interesa / Saltar",
+    revisar: "Revisar respuestas"
+  },
+  final: {
+    badge: "Listo mi amor",
+    titulo: "¡Terminaste jeje!",
+    mensaje: "Todas tus respuestas quedaron guardadas y han sido escuchadas. Porque a mí me importas tú."
+  },
+  personajes: {
+    eren: "Porque nací en este mundo.",
+    armin: "Agua en llamas, tierras de hielo, campos de arena... El que vea esas cosas será la persona más libre del mundo.",
+    jinx: "Pensé que tal vez podrías quererme como antes. Aunque soy... diferente.",
+    isha: ":3"
+  }
+};
+
 const state = {
-  textos: {},
   productos: [],
   respuestas: {},
   indice: 0,
@@ -38,19 +137,19 @@ const state = {
 };
 
 // ==========================================
-// 2. UTILIDADES
+// 3. UTILIDADES
 // ==========================================
 function t(ruta, fallback = "") {
   const val = ruta
     .split(".")
-    .reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), state.textos);
+    .reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), TEXTOS);
   return typeof val === "string" || typeof val === "number" ? String(val) : fallback;
 }
 
 function arr(ruta) {
   const val = ruta
     .split(".")
-    .reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), state.textos);
+    .reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), TEXTOS);
   return Array.isArray(val) ? val : [];
 }
 
@@ -112,7 +211,7 @@ function descripcionHtml(texto) {
 }
 
 // ==========================================
-// 3. ESCENAS (FONDO Y PERSONAJES POR SECCIÓN)
+// 4. ESCENAS (FONDO Y PERSONAJES POR SECCIÓN)
 // ==========================================
 function aplicarEscena(escena) {
   const izq = document.getElementById("personajeIzq");
@@ -148,7 +247,7 @@ function aplicarEscena(escena) {
 }
 
 // ==========================================
-// 4. CONEXIÓN CON SUPABASE (REST API)
+// 5. CONEXIÓN CON SUPABASE (REST API)
 // ==========================================
 async function sbFetch(tabla, query = "", opciones = {}) {
   const base = CONFIG.supabaseUrl.replace(/\/+$/, "").replace(/\/rest\/v1$/i, "");
@@ -242,7 +341,7 @@ async function guardarEnSupabase(prodId, datos) {
   if (c.nota) payload[c.nota] = datos.nota;
   if (c.actualizadoEn) payload[c.actualizadoEn] = new Date().toISOString();
 
-  setStatus(t("estados.guardando", "Guardando..."));
+  setStatus(t("estados.guardando"));
 
   const resp = await sbFetch(DB.tablaRespuestas, `on_conflict=${encodeURIComponent(c.productoId)}`, {
     method: "POST",
@@ -257,34 +356,13 @@ async function guardarEnSupabase(prodId, datos) {
   }
 
   state.respuestas[String(prodId)] = datos;
-  setStatus(t("estados.guardadoOk", "Guardado ✓"), "ok");
+  setStatus(t("estados.guardadoOk"), "ok");
   return true;
 }
 
 // ==========================================
-// 5. TEXTOS JSON, MÚSICA Y PERSONAJES
+// 6. MÚSICA Y PERSONAJES
 // ==========================================
-async function cargarTextos() {
-  try {
-    const resp = await fetch(CONFIG.rutaJsonTextos, { cache: "no-store" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    state.textos = await resp.json();
-  } catch (err) {
-    console.error("No se pudo cargar manwhatxt.json:", err);
-    setStatus("No se pudo cargar manwhatxt.json (ábrelo con Live Server o GitHub Pages).", "error");
-  }
-
-  document.title = t("meta.tituloPestana", "Para mi princesa :3");
-  const tituloEl = document.getElementById("tituloApp");
-  if (tituloEl) tituloEl.textContent = t("header.tituloApp", "El regalo de mi princesa");
-
-  const musEl = document.getElementById("musicaTitulo");
-  if (musEl) {
-    const sub = t("musica.subtitulo", ":3");
-    musEl.textContent = sub.startsWith("♫") ? sub : `♫ ${sub}`;
-  }
-}
-
 function configurarMusica() {
   const btn = document.getElementById("toggleMusicBtn");
   const box = document.getElementById("musicEmbed");
@@ -360,7 +438,7 @@ function configurarPersonajes() {
 }
 
 // ==========================================
-// 6. NAVEGACIÓN ENTRE HUB Y SUBPÁGINAS
+// 7. NAVEGACIÓN ENTRE HUB Y SUBPÁGINAS
 // ==========================================
 function navegarA(rutaHash) {
   const destino = rutaHash.startsWith("#") ? rutaHash : `#${rutaHash}`;
@@ -389,7 +467,7 @@ function botonVolverHomeHtml() {
   return `
     <div class="back-home-row">
       <button type="button" class="back-home-btn" id="btnVolverHome">
-        ${esc(t("hub.volver", "← Volver al inicio"))}
+        ${esc(t("hub.volver"))}
       </button>
     </div>
   `;
@@ -402,7 +480,7 @@ function vincularBotonVolverHome() {
 }
 
 // ==========================================
-// 7. RENDERIZADO DE PANTALLAS
+// 8. RENDERIZADO DE PANTALLAS
 // ==========================================
 function actualizarProgreso() {
   const el = document.getElementById("progresoText");
@@ -818,17 +896,24 @@ function renderFinal() {
 }
 
 // ==========================================
-// 8. ARRANQUE
+// 9. ARRANQUE
 // ==========================================
 async function init() {
-  await cargarTextos();
+  document.title = t("meta.tituloPestana");
+  const tituloEl = document.getElementById("tituloApp");
+  if (tituloEl) tituloEl.textContent = t("header.tituloApp");
+
+  const musEl = document.getElementById("musicaTitulo");
+  if (musEl) {
+    const sub = t("musica.subtitulo", ":3");
+    musEl.textContent = sub.startsWith("♫") ? sub : `♫ ${sub}`;
+  }
+
   configurarMusica();
   configurarPersonajes();
   window.addEventListener("hashchange", () => renderSegunHash());
 
-  if (Object.keys(state.textos).length > 0) {
-    setStatus(t("estados.cargando", "Conectando..."));
-  }
+  setStatus(t("estados.cargando"));
   renderSegunHash(true);
 
   try {
@@ -837,7 +922,7 @@ async function init() {
     if (avisoRespuestas) {
       if (state.pantalla === "hub" || state.pantalla === "inicio") renderSegunHash(true);
       setStatus(avisoRespuestas, "error");
-    } else if (Object.keys(state.textos).length > 0) {
+    } else {
       if (state.pantalla === "hub" || state.pantalla === "inicio") renderSegunHash(false);
       else setStatus("");
     }
