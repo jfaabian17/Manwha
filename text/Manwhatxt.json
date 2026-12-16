@@ -4,35 +4,32 @@
   },
   "header": {
     "tituloApp": "El regalo de mi princesa",
-    "preparando": "Conectando con sara.exe...",
-    "errorConexion": "Sara.exe no responde. Revisa tu conexión a internet y recarga la página.",
     "sinProductos": "0 productos",
     "productosListos": "{total} productos listos, mi amor",
     "progresoProducto": "Producto {actual} de {total}, mi amor",
     "completado": "Completado, mi amor"
   },
-"musica": {
+  "musica": {
     "subtitulo": ":3",
     "ocultar": "ShuShu",
     "mostrar": "I love You",
     "tituloIframe": "Playlist para ti mi princesa",
-    "spotifyUrl": "https://open.spotify.com/embed/playlist/3CjUcImhqtixRWPey4GAyR"
+    "spotifyUrl": "https://open.spotify.com/embed/playlist/3CjUcImhqtixRWPey4GAyR?utm_source=generator&theme=0"
   },
   "estados": {
     "cargando": "Conectando con sara.exe...",
-    "errorCargarProductos": "Error al cargar productos: {error}",
-    "tablaVacia": "No hay registros en la tabla de productos. Agrega al menos uno y recarga.",
     "guardando": "Guardando sara.exe...",
-    "errorGuardar": "Error al guardar: {error}",
-    "guardadoOk": "Guardado mi amor ✓"
+    "guardadoOk": "Guardado mi amor ✓",
+    "tablaVacia": "No hay registros en la tabla de productos."
   },
   "bienvenida": {
     "badge": "For you",
     "titulo": "¡Bienvenida mi Princesa!",
     "parrafo1": "Hola, tal vez yo no sea el mejor decorando o escribiendo, pero sé escucharte y hacerte sentir especial. Porque si este regalo no va a ser una sorpresa, lo haré tu mejor experiencia: una donde veas cuánto te aprecio, cuánto me importas y cómo, aunque no lo parezca, sí te pongo atención. Porque el que quiere puede, y aunque yo nunca podría darte un bonito detalle como los demás, yo quiero darte algo único que te recuerde a mí toda la vida, y eso es más que suficiente. Porque mis regalos no los podrá copiar nadie, princesa.",
-    "parrafo2": "Tus respuestas se guardan solas y puedes cerrar y volver cuando quieras, mi amor.",
+    "parrafo2": "Tus respuestas se guardan al avanzar y puedes cerrar y volver cuando quieras, mi amor.",
     "respuestasGuardadas": "Ya tienes {cantidad} respuesta(s) guardada(s).",
-    "botonEmpezar": ":3"
+    "botonEmpezar": ":3",
+    "botonContinuar": "Continuar donde quedaste"
   },
   "preguntas": {
     "categoriaPorDefecto": "General",
@@ -58,6 +55,7 @@
     "anterior": "Anterior",
     "siguiente": "Guardar y siguiente",
     "terminar": "Guardar y terminar",
+    "saltar": "No me interesa / Saltar",
     "revisar": "Revisar respuestas"
   },
   "final": {
