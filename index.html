@@ -4,14 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Para mi princesa :3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/texto.css" />
   <link rel="stylesheet" href="./css/imagenes.css" />
   <script src="./js/app.js" defer></script>
 </head>
-<body>
-  <!-- Personajes laterales -->
-  <img class="personaje-lado personaje-izq" src="./Img/Jinx.png" alt="Jinx" tabindex="0" />
-  <img class="personaje-lado personaje-der" src="./Img/Isha.png" alt="Isha" tabindex="0" />
+<body class="modo-hub">
+  <!-- Personajes laterales (cambian según la sección) -->
+  <img class="personaje-lado personaje-izq" id="personajeIzq" src="./img/erenhub.png" alt="Eren" tabindex="0" />
+  <img class="personaje-lado personaje-der" id="personajeDer" src="./img/arminhub.png" alt="Armin" tabindex="0" />
 
   <!-- Capa oscura y mensaje central de personajes -->
   <div class="overlay-personaje" id="overlayPersonaje" aria-hidden="true"></div>
@@ -20,7 +23,9 @@
   <main class="container">
     <header>
       <h1 id="tituloApp">El regalo de mi princesa</h1>
-      <p id="progresoText">Conectando...</p>
+      <div class="header-sub">
+        <p id="progresoText">Conectando...</p>
+      </div>
     </header>
 
     <section class="music-box" aria-label="Reproductor de música">

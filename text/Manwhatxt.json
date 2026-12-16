@@ -9,6 +9,31 @@
     "progresoProducto": "Producto {actual} de {total}, mi amor",
     "completado": "Completado, mi amor"
   },
+  "hub": {
+    "headerPill": "Menú principal :3",
+    "badge": "Home",
+    "titulo": "Elige a dónde ir, mi princesa",
+    "descripcion": "Aquí iré agregando tus sorpresas y secciones especiales. Puedes entrar a cualquiera cuando quieras.",
+    "volver": "← Volver al inicio",
+    "sub1Titulo": "✨ Línea de Skin Care",
+    "sub1Desc": "Califica tus productos favoritos y cuéntame cuáles te sirven más.",
+    "sub2Titulo": "🎀 Sub 2",
+    "sub2Desc": "Espacio reservado para la segunda sorpresa.",
+    "sub2Badge": "Próximamente",
+    "sub3Titulo": "🌙 Sub 3",
+    "sub3Desc": "Espacio reservado para la tercera sorpresa.",
+    "sub3Badge": "Próximamente"
+  },
+  "sub2": {
+    "badge": "Sub 2",
+    "titulo": "Subpágina 2",
+    "mensaje": "Aquí irá el contenido de tu segunda sección. Cuando quieras programarla, solo la armamos aquí mismo."
+  },
+  "sub3": {
+    "badge": "Sub 3",
+    "titulo": "Subpágina 3",
+    "mensaje": "Aquí irá el contenido de tu tercera sección. Lista para llenarla con lo que se te ocurra."
+  },
   "musica": {
     "subtitulo": ":3",
     "ocultar": "ShuShu",
@@ -64,7 +89,9 @@
     "mensaje": "Todas tus respuestas quedaron guardadas y han sido escuchadas. Porque a mí me importas tú."
   },
   "personajes": {
-    "jinx": "Lo que te hace diferente es lo que te hace fuerte. Recuérdalo siempre.",
+    "eren": "Si ganas, vives. Si pierdes, mueres. Si no peleas, no puedes ganar.",
+    "armin": "Alguien que no puede sacrificar nada, no puede cambiar nada.",
+    "jinx": "Brindo por el nuevo nosotros.",
     "isha": ":3"
   }
 }
