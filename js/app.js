@@ -32,8 +32,7 @@ const TEXTOS = {
     sub3Desc: "Una carta especial de 12 páginas guardada aquí para cuando quieras volver a leerla.",
     sub3Badge: "12 páginas",
     sub4Titulo: "🎟️ Cuponera de Cumpleaños",
-    sub4Desc: "Vales especiales que podrás canjear conmigo cuando quieras.",
-    sub4Badge: "Próximamente",
+    sub4Desc: "14 vales especiales que podrás canjear conmigo cuando quieras.",
     sub5Titulo: "🎂 Sorpresa de Cumpleaños",
     sub5Desc: "Un último detalle interactivo para celebrar tu día.",
     sub5Badge: "¡Ábreme! 🎂"
@@ -121,14 +120,10 @@ const TEXTOS = {
     subirCarta: "↑ Volver arriba"
   },
   sub4: {
-    badge: "Sub 4",
-    titulo: "Cuponera de Cumpleaños",
-    mensaje: "Aquí irán tus vales de cumpleaños listos para canjear."
+    titulo: "Cuponera de Cumpleaños"
   },
   sub5: {
-    badge: "Sub 5",
-    titulo: "Sorpresa de Cumpleaños",
-    mensaje: "Aquí irá tu pastel interactivo de cumpleaños con sorpresa final."
+    titulo: "Sorpresa de Cumpleaños"
   },
   musica: {
     subtitulo: ":3",
@@ -226,7 +221,7 @@ function aplicarEscena(escena) {
   const izq = document.getElementById("personajeIzq");
   const der = document.getElementById("personajeDer");
 
-  document.body.classList.remove("modo-hub", "modo-sub1", "modo-sub2", "modo-sub3", "modo-sub5");
+  document.body.classList.remove("modo-hub", "modo-sub1", "modo-sub2", "modo-sub3", "modo-sub4", "modo-sub5");
 
   if (escena === "sub1") {
     document.body.classList.add("modo-sub1");
@@ -395,8 +390,8 @@ function renderSegunHash() {
     renderSub2();
   } else if (hash === "#100-razones" || hash === "#100 razones") {
     renderSub3();
-  } else if (hash === "#sub4") {
-    renderSubPlaceholder("sub4");
+  } else if (hash === "#cuponera" || hash === "#sub4") {
+    renderSub4();
   } else if (hash === "#sorpresa" || hash === "#sub5") {
     renderSub5();
   } else {
@@ -460,6 +455,7 @@ function renderHub() {
   setStatus("");
 
   const badgeSub1 = window.Sub1 ? window.Sub1.obtenerBadgeHub() : "5 vs 5";
+  const badgeSub4 = window.Sub4 ? window.Sub4.obtenerBadgeHub() : "14 vales";
   const card = document.getElementById("mainCard");
 
   card.innerHTML = `
@@ -496,10 +492,10 @@ function renderHub() {
           <span class="hub-btn-desc">${esc(t("hub.sub3Desc"))}</span>
         </button>
 
-        <button type="button" class="hub-btn" id="btnIrSub4">
+        <button type="button" class="hub-btn destacado" id="btnIrSub4">
           <div class="hub-btn-top">
             <span class="hub-btn-title">${esc(t("hub.sub4Titulo"))}</span>
-            <span class="hub-btn-badge">${esc(t("hub.sub4Badge"))}</span>
+            <span class="hub-btn-badge cyan">${esc(badgeSub4)}</span>
           </div>
           <span class="hub-btn-desc">${esc(t("hub.sub4Desc"))}</span>
         </button>
@@ -518,7 +514,7 @@ function renderHub() {
   document.getElementById("btnIrSub1")?.addEventListener("click", () => navegarA("#preguntas"));
   document.getElementById("btnIrSub2")?.addEventListener("click", () => navegarA("#frases-para-ti"));
   document.getElementById("btnIrSub3")?.addEventListener("click", () => navegarA("#100-razones"));
-  document.getElementById("btnIrSub4")?.addEventListener("click", () => navegarA("#sub4"));
+  document.getElementById("btnIrSub4")?.addEventListener("click", () => navegarA("#cuponera"));
   document.getElementById("btnIrSub5")?.addEventListener("click", () => navegarA("#sorpresa"));
 }
 
@@ -531,6 +527,18 @@ function renderSub1() {
 
   if (window.Sub1) {
     window.Sub1.render(crearContextoModulo());
+  }
+}
+
+function renderSub4() {
+  state.pantalla = "sub4";
+  aplicarEscena("hub"); // Usa la estética del Hub hasta que elijas anime para Sub 4
+  document.body.classList.remove("final-iluminado");
+  actualizarProgreso();
+  setStatus("");
+
+  if (window.Sub4) {
+    window.Sub4.render(crearContextoModulo());
   }
 }
 
@@ -761,6 +769,7 @@ function renderSub3() {
     if (state.sub3Pagina > 1) {
       state.sub3Pagina -= 1;
       renderSub3();
+      subirALaTarjeta();
     }
   });
 
@@ -798,35 +807,6 @@ function renderSub3() {
   document.getElementById("btnSub3Home")?.addEventListener("click", () => navegarA("#home"));
 }
 
-function renderSubPlaceholder(clave) {
-  state.pantalla = clave;
-  aplicarEscena("hub");
-  document.body.classList.remove("final-iluminado");
-  actualizarProgreso();
-  setStatus("");
-
-  const card = document.getElementById("mainCard");
-  card.innerHTML = `
-    <div class="card-progress-track">
-      <div class="card-progress-fill" style="width:100%"></div>
-    </div>
-    <div class="card-anim">
-      ${botonVolverHomeHtml()}
-      <span class="card-badge">${esc(t(`${clave}.badge`))}</span>
-      <h2 class="card-title">${esc(t(`${clave}.titulo`))}</h2>
-      <div class="sub-placeholder-box">
-        ${parrafoHtml(t(`${clave}.mensaje`))}
-      </div>
-      <button type="button" id="btnRegresarHub" class="secondary" style="width:100%;">
-        ${esc(t("hub.volver"))}
-      </button>
-    </div>
-  `;
-
-  vincularBotonVolverHome();
-  document.getElementById("btnRegresarHub")?.addEventListener("click", () => navegarA("#home"));
-}
-
 // ==========================================
 // 8. ARRANQUE
 // ==========================================
@@ -847,11 +827,15 @@ async function init() {
 
   renderSegunHash();
 
-  if (window.Sub1) {
-    await window.Sub1.cargarDatos(crearContextoModulo(), true);
-    if (state.pantalla === "hub") renderHub();
-    else if (state.pantalla === "sub1") renderSub1();
-  }
+  const ctx = crearContextoModulo();
+  await Promise.all([
+    window.Sub1 ? window.Sub1.cargarDatos(ctx, true) : Promise.resolve(),
+    window.Sub4 ? window.Sub4.cargarDatos(ctx, true) : Promise.resolve()
+  ]);
+
+  if (state.pantalla === "hub") renderHub();
+  else if (state.pantalla === "sub1") renderSub1();
+  else if (state.pantalla === "sub4") renderSub4();
 }
 
 document.addEventListener("DOMContentLoaded", init);

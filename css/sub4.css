@@ -1,0 +1,429 @@
+/* ==========================================
+   ESTILOS EXCLUSIVOS PARA SUB 4
+   Cuponera de Cumpleaños (Supabase)
+   ========================================== */
+
+:root {
+  --sub4-accent: #34d399;
+  --sub4-gold: #fcd34d;
+  --sub4-sky: #38bdf8;
+  --sub4-grad: linear-gradient(135deg, #10b981 0%, #38bdf8 55%, #fcd34d 100%);
+  --sub4-soft: rgba(52, 211, 153, 0.14);
+  --sub4-border: rgba(52, 211, 153, 0.34);
+}
+
+/* Resumen superior */
+.sub4-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+
+.sub4-stat {
+  background: rgba(14, 20, 34, 0.84);
+  border: 1px solid var(--sub4-border);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.sub4-stat-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.sub4-stat-num.gold {
+  color: var(--sub4-gold);
+}
+
+.sub4-stat-num.green {
+  color: #6ee7b7;
+}
+
+.sub4-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* Filtros + botón actualizar */
+.sub4-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sub4-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+button.sub4-filter-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 22, 36, 0.72);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.sub4-filter-btn.active {
+  background: var(--sub4-soft);
+  border-color: var(--sub4-accent);
+  color: #6ee7b7;
+}
+
+button.sub4-refresh-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: #7dd3fc;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Lista de boletos */
+.sub4-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sub4-ticket {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(20, 28, 46, 0.94) 0%, rgba(13, 18, 32, 0.96) 100%);
+  border: 1px solid var(--sub4-border);
+  padding: 16px 16px 14px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sub4-ticket::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--sub4-grad);
+}
+
+.sub4-ticket.agotado {
+  border-color: rgba(148, 163, 184, 0.24);
+  background: linear-gradient(155deg, rgba(18, 22, 34, 0.8) 0%, rgba(12, 16, 26, 0.86) 100%);
+}
+
+.sub4-ticket.agotado::before {
+  background: #475569;
+}
+
+.sub4-ticket-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.sub4-ticket-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sub4-icon {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.sub4-ticket.agotado .sub4-icon {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.22);
+  filter: grayscale(0.7);
+}
+
+.sub4-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.sub4-ticket.agotado .sub4-title {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.sub4-qty-pill {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  white-space: nowrap;
+}
+
+.sub4-qty-pill.done {
+  background: rgba(148, 163, 184, 0.14);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.sub4-desc {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  line-height: 1.48;
+}
+
+.sub4-ticket.agotado .sub4-desc {
+  color: #94a3b8;
+}
+
+.sub4-nota {
+  margin: 0 0 10px;
+  font-size: 0.81rem;
+  color: #fcd34d;
+  font-style: italic;
+}
+
+/* Línea punteada de boleto */
+.sub4-divider {
+  border-top: 1px dashed rgba(148, 163, 184, 0.28);
+  margin: 10px 0 12px;
+}
+
+/* Botón canjear */
+button.sub4-redeem-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--sub4-grad);
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.24);
+}
+
+button.sub4-redeem-btn:disabled {
+  background: rgba(51, 65, 85, 0.5);
+  color: #94a3b8;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Confirmación de canje dentro del boleto */
+.sub4-confirm-redeem {
+  background: rgba(10, 16, 28, 0.86);
+  border: 1px solid var(--sub4-border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.sub4-confirm-redeem p {
+  margin: 0 0 8px;
+  font-size: 0.83rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.sub4-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.86rem;
+  box-sizing: border-box;
+  margin-bottom: 9px;
+}
+
+.sub4-input:focus {
+  outline: none;
+  border-color: var(--sub4-accent);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+}
+
+.sub4-confirm-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Historial de canjes */
+.sub4-history {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sub4-history-item {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  background: rgba(10, 15, 28, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 7px 10px;
+  line-height: 1.4;
+}
+
+.sub4-history-item strong {
+  color: #6ee7b7;
+}
+
+.sub4-empty {
+  text-align: center;
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: rgba(15, 20, 36, 0.72);
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+}
+
+/* Panel discreto de Fabián */
+.sub4-admin-wrap {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.sub4-admin-toggle {
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  color: #94a3b8;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sub4-admin-box {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(12, 16, 30, 0.92);
+  border: 1px solid var(--sub4-border);
+}
+
+.sub4-pin-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sub4-pin-row .sub4-input {
+  margin-bottom: 0;
+}
+
+.sub4-admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(18, 24, 40, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+button.sub4-undo-btn {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.sub4-danger-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 113, 133, 0.48);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.sub4-danger-btn.solid {
+  background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.sub4-danger-zone {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(251, 113, 133, 0.34);
+}
+
+/* Botón de WhatsApp en historial de canjes */
+.sub4-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+a.sub4-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(37, 211, 102, 0.16);
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  color: #4ade80;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  a.sub4-wa-btn:hover {
+    background: rgba(37, 211, 102, 0.28);
+    color: #ffffff;
+  }
+}
