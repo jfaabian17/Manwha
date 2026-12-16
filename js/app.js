@@ -30,7 +30,7 @@ const DB = {
 };
 
 const state = {
- textos: {},
+  textos: {},
   productos: [],
   respuestas: {},
   indice: 0,
@@ -242,7 +242,7 @@ async function guardarEnSupabase(prodId, datos) {
   if (c.nota) payload[c.nota] = datos.nota;
   if (c.actualizadoEn) payload[c.actualizadoEn] = new Date().toISOString();
 
-  setStatus(t("estados.guardando"));
+  setStatus(t("estados.guardando", "Guardando..."));
 
   const resp = await sbFetch(DB.tablaRespuestas, `on_conflict=${encodeURIComponent(c.productoId)}`, {
     method: "POST",
@@ -257,7 +257,7 @@ async function guardarEnSupabase(prodId, datos) {
   }
 
   state.respuestas[String(prodId)] = datos;
-  setStatus(t("estados.guardadoOk"), "ok");
+  setStatus(t("estados.guardadoOk", "Guardado ✓"), "ok");
   return true;
 }
 
@@ -267,16 +267,16 @@ async function guardarEnSupabase(prodId, datos) {
 async function cargarTextos() {
   try {
     const resp = await fetch(CONFIG.rutaJsonTextos, { cache: "no-store" });
-    if (resp.ok) {
-      state.textos = await resp.json();
-    }
-  } catch {
-    // Usa TEXTOS_DEFAULT automáticamente si se abre en local sin servidor
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    state.textos = await resp.json();
+  } catch (err) {
+    console.error("No se pudo cargar manwhatxt.json:", err);
+    setStatus("No se pudo cargar manwhatxt.json (ábrelo con Live Server o GitHub Pages).", "error");
   }
 
-  document.title = t("meta.tituloPestana");
+  document.title = t("meta.tituloPestana", "Para mi princesa :3");
   const tituloEl = document.getElementById("tituloApp");
-  if (tituloEl) tituloEl.textContent = t("header.tituloApp");
+  if (tituloEl) tituloEl.textContent = t("header.tituloApp", "El regalo de mi princesa");
 
   const musEl = document.getElementById("musicaTitulo");
   if (musEl) {
@@ -389,7 +389,7 @@ function botonVolverHomeHtml() {
   return `
     <div class="back-home-row">
       <button type="button" class="back-home-btn" id="btnVolverHome">
-        ${esc(t("hub.volver"))}
+        ${esc(t("hub.volver", "← Volver al inicio"))}
       </button>
     </div>
   `;
@@ -826,7 +826,9 @@ async function init() {
   configurarPersonajes();
   window.addEventListener("hashchange", () => renderSegunHash());
 
-  setStatus(t("estados.cargando"));
+  if (Object.keys(state.textos).length > 0) {
+    setStatus(t("estados.cargando", "Conectando..."));
+  }
   renderSegunHash(true);
 
   try {
@@ -835,7 +837,7 @@ async function init() {
     if (avisoRespuestas) {
       if (state.pantalla === "hub" || state.pantalla === "inicio") renderSegunHash(true);
       setStatus(avisoRespuestas, "error");
-    } else {
+    } else if (Object.keys(state.textos).length > 0) {
       if (state.pantalla === "hub" || state.pantalla === "inicio") renderSegunHash(false);
       else setStatus("");
     }
