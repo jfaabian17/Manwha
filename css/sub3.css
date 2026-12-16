@@ -20,17 +20,17 @@ body.modo-sub3 {
 body.modo-sub3 .personaje-izq {
   left: -8px;
   bottom: -10px;
-  height: 68vh;
+  height: 80vh;
   max-height: none;
   max-width: 38vw;
 }
 
 body.modo-sub3 .personaje-der {
-  right: -8px;
+  right: -180px;
   bottom: -10px;
-  height: 68vh;
+  height: 130vh;
   max-height: none;
-  max-width: 38vw;
+  max-width: 100vw;
 }
 
 /* Adaptación de acentos principales cuando está activa Sub 3 */

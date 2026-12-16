@@ -1,0 +1,520 @@
+/* ==========================================
+   ESTILOS EXCLUSIVOS PARA SUB 5
+   Pastel interactivo de cumpleaños (CSS puro)
+   ========================================== */
+
+:root {
+  --sub5-accent: #34d399;
+  --sub5-sky: #38bdf8;
+  --sub5-gold: #fcd34d;
+  --sub5-grad: linear-gradient(135deg, #10b981 0%, #38bdf8 55%, #fcd34d 100%);
+  --sub5-soft: rgba(52, 211, 153, 0.14);
+  --sub5-border: rgba(52, 211, 153, 0.34);
+}
+
+body.modo-sub5 {
+  --bg-image: url("../img/backsub5.jpg");
+  --bg-top: rgba(12, 16, 30, 0.45);
+  --bg-bottom: rgba(14, 18, 32, 0.74);
+}
+
+/* Tamaño y posición de Taeju y Yun en Sub 5 */
+body.modo-sub5 .personaje-izq {
+  left: -8px;
+  bottom: -10px;
+  height: 80vh;
+  max-height: none;
+  max-width: 50vw;
+}
+
+body.modo-sub5 .personaje-der {
+  right: -8px;
+  bottom: -10px;
+  height: 68vh;
+  max-height: none;
+  max-width: 38vw;
+}
+
+/* Adaptación de acentos principales cuando está activa Sub 5 */
+body.modo-sub5 .card {
+  border-color: var(--sub5-border);
+  box-shadow:
+    var(--shadow),
+    0 0 32px rgba(52, 211, 153, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.modo-sub5 .card-progress-fill {
+  background: var(--sub5-grad);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
+}
+
+body.modo-sub5 .card-badge {
+  background: var(--sub5-soft);
+  color: #6ee7b7;
+  border-color: var(--sub5-border);
+}
+
+body.modo-sub5 #progresoText {
+  border-color: var(--sub5-border);
+}
+
+body.modo-sub5 button.back-home-btn {
+  color: var(--sub5-accent);
+  border-color: var(--sub5-border);
+}
+
+@media (hover: hover) {
+  body.modo-sub5 button.back-home-btn:hover {
+    background: var(--sub5-soft);
+    border-color: var(--sub5-accent);
+    color: #ffffff;
+  }
+}
+
+/* Escenario del pastel */
+.sub5-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 14px 24px;
+  margin: 16px 0;
+  border-radius: 20px;
+  background: radial-gradient(
+    circle at 50% 32%,
+    rgba(252, 211, 77, 0.14) 0%,
+    rgba(16, 22, 36, 0.88) 58%,
+    rgba(11, 15, 26, 0.95) 100%
+  );
+  border: 1px solid var(--sub5-border);
+  overflow: hidden;
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+
+.sub5-stage.celebrando {
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(52, 211, 153, 0.22) 0%,
+    rgba(56, 189, 248, 0.14) 40%,
+    rgba(12, 18, 32, 0.94) 100%
+  );
+  box-shadow: 0 0 34px rgba(52, 211, 153, 0.22);
+}
+
+.sub5-counter-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.sub5-stage.celebrando .sub5-counter-pill {
+  color: #6ee7b7;
+  background: var(--sub5-soft);
+  border-color: var(--sub5-border);
+}
+
+/* Contenedor del pastel */
+.sub5-cake-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  user-select: none;
+}
+
+/* Fila de velas (encajan dentro del piso superior de 230px) */
+.sub5-candles {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: -4px;
+  z-index: 4;
+}
+
+.sub5-candle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  padding: 26px 6px 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+
+.sub5-candle:hover:not(.apagada) {
+  transform: translateY(-2px);
+}
+
+.sub5-candle.apagada {
+  cursor: default;
+}
+
+/* Cuerpo rayado de cada vela */
+.sub5-candle-body {
+  width: 14px;
+  height: 46px;
+  border-radius: 4px 4px 2px 2px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--c1, #38bdf8),
+    var(--c1, #38bdf8) 5px,
+    #f8fafc 5px,
+    #f8fafc 10px
+  );
+  box-shadow:
+    inset -3px 0 4px rgba(0, 0, 0, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.sub5-candle:nth-child(1) .sub5-candle-body { --c1: #34d399; }
+.sub5-candle:nth-child(2) .sub5-candle-body { --c1: #38bdf8; }
+.sub5-candle:nth-child(3) .sub5-candle-body { --c1: #fbbf24; height: 52px; }
+.sub5-candle:nth-child(4) .sub5-candle-body { --c1: #f472b6; }
+.sub5-candle:nth-child(5) .sub5-candle-body { --c1: #a78bfa; }
+
+/* Pabilo */
+.sub5-wick {
+  width: 2px;
+  height: 7px;
+  background: #334155;
+  border-radius: 2px;
+  margin-bottom: -1px;
+}
+
+/* Flama animada */
+@keyframes sub5Flicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  35% {
+    transform: translateX(-50%) scale(1.06, 0.95) rotate(2deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-50%) scale(0.95, 1.07) rotate(-1deg);
+    opacity: 0.92;
+  }
+}
+
+.sub5-flame {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 16px;
+  height: 24px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 72%, #ffffff 0%, #fef08a 35%, #f59e0b 75%, #ef4444 100%);
+  box-shadow:
+    0 0 12px rgba(251, 191, 36, 0.95),
+    0 0 26px rgba(245, 158, 11, 0.6);
+  transform-origin: bottom center;
+  animation: sub5Flicker 0.9s ease-in-out infinite;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.sub5-candle:nth-child(2) .sub5-flame { animation-delay: 0.18s; }
+.sub5-candle:nth-child(3) .sub5-flame { animation-delay: 0.35s; top: -4px; }
+.sub5-candle:nth-child(4) .sub5-flame { animation-delay: 0.12s; }
+.sub5-candle:nth-child(5) .sub5-flame { animation-delay: 0.28s; }
+
+.sub5-candle.apagada .sub5-flame {
+  animation: none;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.15);
+  pointer-events: none;
+}
+
+/* Humo al apagar la vela */
+@keyframes sub5SmokeRise {
+  0% {
+    opacity: 0.78;
+    transform: translate(-50%, 0) scale(0.5);
+  }
+  60% {
+    opacity: 0.45;
+    transform: translate(calc(-50% + 6px), -20px) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% - 4px), -38px) scale(1.7);
+  }
+}
+
+.sub5-smoke {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(226, 232, 240, 0.72);
+  filter: blur(2.5px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sub5-candle.apagada .sub5-smoke {
+  animation: sub5SmokeRise 1.1s ease-out forwards;
+}
+
+/* Piso superior del pastel */
+.sub5-tier-top {
+  position: relative;
+  width: 230px;
+  height: 66px;
+  border-radius: 16px 16px 4px 4px;
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+  box-shadow:
+    inset 0 -9px 0 rgba(180, 83, 9, 0.26),
+    0 6px 14px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+  overflow: hidden;
+}
+
+.sub5-tier-top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 36px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Piso inferior del pastel */
+.sub5-tier-bottom {
+  position: relative;
+  width: 310px;
+  height: 84px;
+  margin-top: -2px;
+  border-radius: 16px 16px 10px 10px;
+  background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%);
+  box-shadow:
+    inset 0 -11px 0 rgba(6, 78, 59, 0.32),
+    0 10px 20px rgba(0, 0, 0, 0.42);
+  z-index: 2;
+  overflow: hidden;
+}
+
+.sub5-tier-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Glaseado chorreando */
+.sub5-frosting {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 17px;
+  background: #fffbeb;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.sub5-drip {
+  width: 24px;
+  height: 25px;
+  background: #fffbeb;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
+}
+
+.sub5-drip:nth-child(even) {
+  height: 32px;
+  width: 20px;
+}
+
+/* Chispitas decorativas */
+.sub5-sprinkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sub5-sprinkles span {
+  position: absolute;
+  width: 8px;
+  height: 3.5px;
+  border-radius: 99px;
+}
+
+.sub5-tier-top .sub5-sprinkles span:nth-child(1) { left: 14% !important; }
+.sub5-tier-top .sub5-sprinkles span:nth-child(2) { left: 38% !important; }
+.sub5-tier-top .sub5-sprinkles span:nth-child(3) { left: 62% !important; }
+.sub5-tier-top .sub5-sprinkles span:nth-child(4) { left: 84% !important; }
+
+.sub5-tier-bottom .sub5-sprinkles span:nth-child(1) { left: 10% !important; }
+.sub5-tier-bottom .sub5-sprinkles span:nth-child(2) { left: 30% !important; }
+.sub5-tier-bottom .sub5-sprinkles span:nth-child(3) { left: 50% !important; }
+.sub5-tier-bottom .sub5-sprinkles span:nth-child(4) { left: 70% !important; }
+.sub5-tier-bottom .sub5-sprinkles span:nth-child(5) { left: 88% !important; }
+
+/* Base / plato del pastel */
+.sub5-plate {
+  width: 356px;
+  height: 16px;
+  margin-top: -2px;
+  border-radius: 5px 5px 50% 50%;
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+/* Tarjeta bloqueada vs desbloqueada */
+.sub5-locked-hint {
+  text-align: center;
+  padding: 16px 14px;
+  border-radius: 14px;
+  background: rgba(15, 22, 36, 0.72);
+  border: 1px dashed var(--sub5-border);
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+@keyframes sub5Reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sub5-surprise-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(16, 32, 38, 0.95) 0%, rgba(14, 22, 36, 0.98) 100%);
+  border: 1px solid var(--sub5-border);
+  border-radius: 18px;
+  padding: 22px 18px 20px;
+  margin-bottom: 14px;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.48),
+    0 0 26px rgba(52, 211, 153, 0.16);
+  animation: sub5Reveal 0.45s ease-out;
+}
+
+.sub5-surprise-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--sub5-grad);
+}
+
+.sub5-surprise-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  background: var(--sub5-soft);
+  border: 1px solid var(--sub5-border);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.sub5-surprise-title {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.sub5-surprise-text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+}
+
+.sub5-surprise-pd {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(52, 211, 153, 0.22);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fde68a;
+}
+
+.sub5-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+button.sub5-replay-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 0;
+  background: var(--sub5-grad);
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28);
+}
+
+/* Canvas de confeti a pantalla completa */
+.sub5-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@media (max-width: 480px) {
+  .sub5-cake-wrap {
+    transform: scale(0.8);
+    margin: -18px 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .sub5-cake-wrap {
+    transform: scale(0.7);
+    margin: -26px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sub5-flame,
+  .sub5-candle.apagada .sub5-smoke,
+  .sub5-surprise-card {
+    animation: none;
+  }
+}

@@ -36,7 +36,7 @@ const TEXTOS = {
     sub4Badge: "Próximamente",
     sub5Titulo: "🎂 Sorpresa de Cumpleaños",
     sub5Desc: "Un último detalle interactivo para celebrar tu día.",
-    sub5Badge: "Próximamente"
+    sub5Badge: "¡Ábreme! 🎂"
   },
   sub1: {
     headerPill: "Reto 5 vs 5 :3"
@@ -145,7 +145,9 @@ const TEXTOS = {
     meliodas: "No importa qué mentiras digas, no puedes engañar a tu propio corazón.",
     ban: "¿De qué me sirve ser inmortal si no puedo proteger lo que más me importa?",
     tanjiro: "No importa cuántas veces caigas, mientras sigas levantándote, nunca habrás perdido.",
-    shinobu: "La luna es hermosa, ¿no crees?"
+    shinobu: "La luna es hermosa, ¿no crees?",
+    taeju: "Feliz cumpleaños, princesa. Hoy pide el deseo que quieras.",
+    yun: "Que este nuevo año te traiga solo días bonitos y mucha calma :3"
   }
 };
 
@@ -224,7 +226,7 @@ function aplicarEscena(escena) {
   const izq = document.getElementById("personajeIzq");
   const der = document.getElementById("personajeDer");
 
-  document.body.classList.remove("modo-hub", "modo-sub1", "modo-sub2", "modo-sub3");
+  document.body.classList.remove("modo-hub", "modo-sub1", "modo-sub2", "modo-sub3", "modo-sub5");
 
   if (escena === "sub1") {
     document.body.classList.add("modo-sub1");
@@ -261,6 +263,18 @@ function aplicarEscena(escena) {
       der.src = "./img/shinobusub3.png";
       der.alt = "Shinobu";
       der.dataset.textoRuta = "personajes.shinobu";
+    }
+  } else if (escena === "sub5") {
+    document.body.classList.add("modo-sub5");
+    if (izq) {
+      izq.src = "./img/taejusub5.png";
+      izq.alt = "Taeju";
+      izq.dataset.textoRuta = "personajes.taeju";
+    }
+    if (der) {
+      der.src = "./img/yunsub5.png";
+      der.alt = "Yun";
+      der.dataset.textoRuta = "personajes.yun";
     }
   } else {
     document.body.classList.add("modo-hub");
@@ -368,6 +382,8 @@ function navegarA(rutaHash) {
 }
 
 function renderSegunHash() {
+  if (window.Sub5) window.Sub5.detenerConfeti();
+
   let hash = (window.location.hash || "#home").toLowerCase();
   try {
     hash = decodeURIComponent(hash);
@@ -381,8 +397,8 @@ function renderSegunHash() {
     renderSub3();
   } else if (hash === "#sub4") {
     renderSubPlaceholder("sub4");
-  } else if (hash === "#sub5") {
-    renderSubPlaceholder("sub5");
+  } else if (hash === "#sorpresa" || hash === "#sub5") {
+    renderSub5();
   } else {
     renderHub();
   }
@@ -488,7 +504,7 @@ function renderHub() {
           <span class="hub-btn-desc">${esc(t("hub.sub4Desc"))}</span>
         </button>
 
-        <button type="button" class="hub-btn" id="btnIrSub5">
+        <button type="button" class="hub-btn destacado" id="btnIrSub5">
           <div class="hub-btn-top">
             <span class="hub-btn-title">${esc(t("hub.sub5Titulo"))}</span>
             <span class="hub-btn-badge">${esc(t("hub.sub5Badge"))}</span>
@@ -503,7 +519,7 @@ function renderHub() {
   document.getElementById("btnIrSub2")?.addEventListener("click", () => navegarA("#frases-para-ti"));
   document.getElementById("btnIrSub3")?.addEventListener("click", () => navegarA("#100-razones"));
   document.getElementById("btnIrSub4")?.addEventListener("click", () => navegarA("#sub4"));
-  document.getElementById("btnIrSub5")?.addEventListener("click", () => navegarA("#sub5"));
+  document.getElementById("btnIrSub5")?.addEventListener("click", () => navegarA("#sorpresa"));
 }
 
 function renderSub1() {
@@ -515,6 +531,18 @@ function renderSub1() {
 
   if (window.Sub1) {
     window.Sub1.render(crearContextoModulo());
+  }
+}
+
+function renderSub5() {
+  state.pantalla = "sub5";
+  aplicarEscena("sub5");
+  document.body.classList.remove("final-iluminado");
+  actualizarProgreso();
+  setStatus("");
+
+  if (window.Sub5) {
+    window.Sub5.render(crearContextoModulo());
   }
 }
 
@@ -733,15 +761,34 @@ function renderSub3() {
     if (state.sub3Pagina > 1) {
       state.sub3Pagina -= 1;
       renderSub3();
-      subirALaTarjeta();
     }
   });
 
   document.getElementById("btnSub3Sig")?.addEventListener("click", () => {
     if (state.sub3Pagina < totalConFinal) {
+      const yActual = window.scrollY;
+      const vaAImagen = state.sub3Pagina + 1 <= total;
+
+      if (vaAImagen) {
+        card.style.minHeight = `${card.offsetHeight}px`;
+      }
+
       state.sub3Pagina += 1;
       renderSub3();
-      subirALaTarjeta();
+      window.scrollTo({ top: yActual, behavior: "instant" });
+
+      if (vaAImagen) {
+        const img = card.querySelector(".sub3-page-img");
+        const liberarAlto = () => {
+          card.style.minHeight = "";
+        };
+        if (img && !img.complete) {
+          img.addEventListener("load", liberarAlto, { once: true });
+          img.addEventListener("error", liberarAlto, { once: true });
+        } else {
+          liberarAlto();
+        }
+      }
     } else {
       navegarA("#home");
     }
