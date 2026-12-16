@@ -41,16 +41,16 @@ const state = {
 // 2. UTILIDADES
 // ==========================================
 function t(ruta, fallback = "") {
-  const leer = (obj) =>
-    ruta.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), obj);
-  const val = leer(state.textos) ?? leer(TEXTOS_DEFAULT);
+  const val = ruta
+    .split(".")
+    .reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), state.textos);
   return typeof val === "string" || typeof val === "number" ? String(val) : fallback;
 }
 
 function arr(ruta) {
-  const leer = (obj) =>
-    ruta.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), obj);
-  const val = leer(state.textos) ?? leer(TEXTOS_DEFAULT);
+  const val = ruta
+    .split(".")
+    .reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), state.textos);
   return Array.isArray(val) ? val : [];
 }
 
