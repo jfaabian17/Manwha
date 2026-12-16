@@ -1,0 +1,434 @@
+/* ==========================================
+   ESTILOS EXCLUSIVOS PARA SUB 1
+   Reto de Preguntas 5 vs 5 (Arcane)
+   ========================================== */
+
+.sub1-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 16px 0 18px;
+}
+
+.sub1-tab-btn {
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
+}
+
+@media (hover: hover) {
+  .sub1-tab-btn:hover {
+    border-color: var(--cyan);
+    color: #ffffff;
+  }
+}
+
+.sub1-tab-btn.active {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.24) 0%, rgba(168, 85, 247, 0.28) 55%, rgba(236, 72, 153, 0.26) 100%);
+  border-color: var(--cyan);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
+}
+
+.sub1-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sub1-section-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cyan);
+}
+
+button.sub1-refresh-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.34);
+  color: #67e8f9;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Tarjetas de pregunta */
+.sub1-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sub1-q-card {
+  background: rgba(18, 22, 38, 0.86);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px 16px;
+}
+
+.sub1-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.sub1-q-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sub1-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.sub1-pill.ok {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.sub1-pill.bad {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.42);
+}
+
+.sub1-pill.wait {
+  background: rgba(34, 211, 238, 0.14);
+  color: #67e8f9;
+  border-color: rgba(34, 211, 238, 0.34);
+}
+
+.sub1-pill.neutral {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.sub1-q-text {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.45;
+}
+
+.sub1-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(10, 14, 26, 0.85);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.92rem;
+  box-sizing: border-box;
+}
+
+.sub1-input:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+
+.sub1-answer-box {
+  background: rgba(10, 14, 26, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.sub1-answer-box strong {
+  color: #67e8f9;
+}
+
+.sub1-comment {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: #f9a8d4;
+  font-style: italic;
+}
+
+/* Creador de preguntas de Princesa */
+.sub1-builder {
+  background: rgba(20, 24, 42, 0.92);
+  border: 1px solid rgba(168, 85, 247, 0.36);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.sub1-field {
+  margin-bottom: 12px;
+}
+
+.sub1-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+
+.sub1-type-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sub1-opt-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+button.sub1-opt-del {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 113, 133, 0.38);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.sub1-opt-add {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.08);
+  color: #67e8f9;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.sub1-del-q {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  background: rgba(244, 63, 94, 0.12);
+  color: #fda4af;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Botones de calificación */
+.sub1-grade-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+button.sub1-grade-btn {
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: #e2e8f0;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+button.sub1-grade-btn.ok.active {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+button.sub1-grade-btn.bad.active {
+  background: rgba(244, 63, 94, 0.25);
+  border-color: #fb7185;
+  color: #fda4af;
+}
+
+/* Marcador final */
+.sub1-score-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sub1-score-card {
+  background: linear-gradient(160deg, rgba(24, 30, 52, 0.94) 0%, rgba(16, 20, 36, 0.96) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 16px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.sub1-score-card.pink {
+  border-color: rgba(236, 72, 153, 0.34);
+}
+
+.sub1-score-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sub1-score-num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 4px 0 2px;
+}
+
+.sub1-score-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.sub1-winner-banner {
+  text-align: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.16) 0%, rgba(168, 85, 247, 0.2) 50%, rgba(236, 72, 153, 0.18) 100%);
+  border: 1px solid rgba(236, 72, 153, 0.34);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 18px;
+}
+
+/* Panel discreto de Fabián */
+.sub1-admin-wrap {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.sub1-admin-toggle {
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  color: #94a3b8;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sub1-admin-box {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(12, 16, 30, 0.9);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.sub1-pin-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sub1-empty {
+  text-align: center;
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: rgba(15, 20, 36, 0.72);
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 600px) {
+  .sub1-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sub1-score-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Botón y confirmación de reinicio total en Panel de Fabián */
+.sub1-danger-zone {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(251, 113, 133, 0.34);
+}
+
+button.sub1-danger-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 113, 133, 0.48);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.sub1-danger-btn:hover:not(:disabled) {
+    background: rgba(244, 63, 94, 0.28);
+    border-color: #fb7185;
+    color: #ffffff;
+  }
+}
+
+button.sub1-danger-btn.solid {
+  background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.sub1-confirm-box {
+  background: rgba(45, 14, 26, 0.72);
+  border: 1px solid rgba(251, 113, 133, 0.42);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.sub1-confirm-box p {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  color: #fecdd3;
+  line-height: 1.45;
+}
+
+.sub1-confirm-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}

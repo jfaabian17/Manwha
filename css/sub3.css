@@ -1,0 +1,208 @@
+/* ==========================================
+   ESTILOS EXCLUSIVOS PARA SUB 3
+   Carta "100 Razones Para Amarte" (Kimetsu no Yaiba)
+   ========================================== */
+
+body.modo-sub3 {
+  --bg-image: url("../img/backsub3.jpg");
+  --bg-top: rgba(14, 12, 28, 0.44);
+  --bg-bottom: rgba(16, 12, 30, 0.72);
+  --sub3-wisteria: #c084fc;
+  --sub3-teal: #2dd4bf;
+  --sub3-grad: linear-gradient(135deg, #2dd4bf 0%, #a855f7 55%, #ec4899 100%);
+  --sub3-grad-hover: linear-gradient(135deg, #5eead4 0%, #c084fc 55%, #f472b6 100%);
+  --sub3-soft: rgba(192, 132, 252, 0.15);
+  --sub3-teal-soft: rgba(45, 212, 191, 0.14);
+  --sub3-border: rgba(192, 132, 252, 0.35);
+}
+
+/* Tamaño y posición de Tanjiro y Shinobu en Sub 3 */
+body.modo-sub3 .personaje-izq {
+  left: -8px;
+  bottom: -10px;
+  height: 68vh;
+  max-height: none;
+  max-width: 38vw;
+}
+
+body.modo-sub3 .personaje-der {
+  right: -8px;
+  bottom: -10px;
+  height: 68vh;
+  max-height: none;
+  max-width: 38vw;
+}
+
+/* Adaptación de acentos principales cuando está activa Sub 3 */
+body.modo-sub3 .card {
+  border-color: var(--sub3-border);
+  box-shadow:
+    var(--shadow),
+    0 0 32px rgba(168, 85, 247, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.modo-sub3 .card-progress-fill {
+  background: var(--sub3-grad);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.65);
+}
+
+body.modo-sub3 .card-badge {
+  background: var(--sub3-soft);
+  color: #e9d5ff;
+  border-color: var(--sub3-border);
+}
+
+body.modo-sub3 #progresoText {
+  border-color: var(--sub3-border);
+}
+
+body.modo-sub3 button.back-home-btn {
+  color: var(--sub3-teal);
+  border-color: rgba(45, 212, 191, 0.34);
+}
+
+@media (hover: hover) {
+  body.modo-sub3 button.back-home-btn:hover {
+    background: var(--sub3-teal-soft);
+    border-color: var(--sub3-teal);
+    color: #ffffff;
+  }
+}
+
+/* Barra superior del lector de carta */
+.sub3-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.sub3-page-pill {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #5eead4;
+  background: var(--sub3-teal-soft);
+  border: 1px solid rgba(45, 212, 191, 0.34);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+button.sub3-mode-btn {
+  background: var(--sub3-soft);
+  color: #e9d5ff;
+  border: 1px solid var(--sub3-border);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.sub3-mode-btn:hover {
+    background: var(--sub3-teal-soft);
+    border-color: var(--sub3-teal);
+    color: #ffffff;
+  }
+}
+
+/* Contenedor de las hojas de la carta */
+.sub3-pages-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sub3-page-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(15, 18, 30, 0.9);
+  border: 1px solid var(--sub3-border);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.48),
+    0 0 22px rgba(168, 85, 247, 0.14);
+}
+
+.sub3-page-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sub3-page-footer-tag {
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 6px 10px;
+  background: rgba(13, 16, 28, 0.92);
+  border-top: 1px solid rgba(192, 132, 252, 0.2);
+}
+
+/* Botones de navegación de Sub 3 */
+body.modo-sub3 button.primary {
+  background: var(--sub3-grad);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.32);
+}
+
+@media (hover: hover) {
+  body.modo-sub3 button.primary:hover:not(:disabled) {
+    background: var(--sub3-grad-hover);
+    box-shadow: 0 8px 26px rgba(45, 212, 191, 0.34);
+  }
+}
+
+/* Tarjeta del mensaje final de Sub 3 */
+.sub3-final-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(28, 22, 48, 0.96) 0%, rgba(18, 20, 36, 0.98) 100%);
+  border: 1px solid var(--sub3-border);
+  border-radius: 18px;
+  padding: 24px 20px 22px;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.5),
+    0 0 26px rgba(192, 132, 252, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.sub3-final-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--sub3-grad);
+}
+
+.sub3-final-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #5eead4;
+  background: var(--sub3-teal-soft);
+  border: 1px solid rgba(45, 212, 191, 0.34);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.sub3-final-title {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.sub3-final-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+}

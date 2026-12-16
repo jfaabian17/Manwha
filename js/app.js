@@ -1,31 +1,10 @@
 // ==========================================
-// 1. CONFIGURACIÓN GENERAL Y MAPA DE SUPABASE
+// 1. CONFIGURACIÓN GENERAL
 // ==========================================
 const CONFIG = {
   supabaseUrl: "https://ruetqfjscrsupixkfytk.supabase.co",
   supabaseKey: "sb_publishable_DaI-wwbfSjbUTuJl6h-BTQ_P_Hh1Ef7",
   spotifyUrlFallback: "https://open.spotify.com/embed/playlist/3CjUcImhqtixRWPey4GAyR?utm_source=generator&theme=0"
-};
-
-// EDITAR AQUÍ SI CAMBIARON LOS NOMBRES DE TABLAS O COLUMNAS EN SUPABASE
-const DB = {
-  tablaProductos: "productos_publicos",
-  colsProductos: {
-    id: "id",
-    nombre: "nombre",
-    imagen: "imagen",
-    descripcion: "descripcion"
-  },
-  tablaRespuestas: "calificaciones",
-  colsRespuestas: {
-    productoId: "producto_id",
-    utilidad: "utilidad",
-    deseo: "deseo",
-    compatibilidad: "compatibilidad",
-    similar: "tiene_similar",
-    nota: "nota",
-    actualizadoEn: "actualizado_en" // Si no existe esta columna en tu tabla, déjalo en ""
-  }
 };
 
 // ==========================================
@@ -36,26 +15,31 @@ const TEXTOS = {
     tituloPestana: "Para mi princesa :3"
   },
   header: {
-    tituloApp: "El regalo de mi princesa",
-    sinProductos: "0 productos",
-    productosListos: "{total} productos listos, mi amor",
-    progresoProducto: "Producto {actual} de {total}, mi amor",
-    completado: "Completado, mi amor"
+    tituloApp: "El regalo de mi princesa"
   },
   hub: {
     headerPill: "Menú principal :3",
     badge: "Home",
     titulo: "Elige a dónde ir, mi princesa",
-    descripcion: "Aquí iré agregando tus sorpresas y secciones especiales. Puedes entrar a cualquiera cuando quieras.",
+    descripcion: "Aquí tienes tus sorpresas y secciones especiales de cumpleaños. Puedes entrar a cualquiera cuando quieras.",
     volver: "← Volver al inicio",
-    sub1Titulo: "✨ Línea de Skin Care",
-    sub1Desc: "Califica tus productos favoritos y cuéntame cuáles te sirven más.",
+    sub1Titulo: "🎮 Reto de Preguntas",
+    sub1Desc: "5 preguntas sobre mí, 5 preguntas tuyas para mí y el marcador final.",
     sub2Titulo: "💌 Ábrelo cuando lo necesites",
     sub2Desc: "Frases y recordatorios para cuando tengas un día pesado o necesites ánimo.",
     sub2Badge: "Para ti :3",
-    sub3Titulo: "🌙 Sub 3",
-    sub3Desc: "Espacio reservado para la tercera sorpresa.",
-    sub3Badge: "Próximamente"
+    sub3Titulo: "📜 100 Razones Para Amarte",
+    sub3Desc: "Una carta especial de 12 páginas guardada aquí para cuando quieras volver a leerla.",
+    sub3Badge: "12 páginas",
+    sub4Titulo: "🎟️ Cuponera de Cumpleaños",
+    sub4Desc: "Vales especiales que podrás canjear conmigo cuando quieras.",
+    sub4Badge: "Próximamente",
+    sub5Titulo: "🎂 Sorpresa de Cumpleaños",
+    sub5Desc: "Un último detalle interactivo para celebrar tu día.",
+    sub5Badge: "Próximamente"
+  },
+  sub1: {
+    headerPill: "Reto 5 vs 5 :3"
   },
   sub2: {
     badge: "Refugio :3",
@@ -118,9 +102,33 @@ const TEXTOS = {
     pdExtra: "Un recordatorio rápido de que te aprecio muchísimo :3"
   },
   sub3: {
-    badge: "Sub 3",
-    titulo: "Subpágina 3",
-    mensaje: "Aquí irá el contenido de tu tercera sección. Lista para llenarla con lo que se te ocurra."
+    badge: "Carta • 12 páginas",
+    titulo: "100 Razones Para Amarte y Algunas Más",
+    intro: "Una carta que hice para ti y quise guardar aquí para que siempre puedas volver a leerla, princesa.",
+    totalPaginas: 12,
+    rutaCarpeta: "./img/",
+    extension: ".png",
+    paginaActual: "Página {actual} de {total}",
+    todasPaginas: "12 páginas + nota final",
+    notaFinalPill: "Nota final ✨",
+    notaFinalBadge: "Para ti • Feliz cumpleaños 🎂",
+    notaFinalTitulo: "Y después de estas 100 razones...",
+    notaFinalTexto: "Es impresionante ver todo el tiempo que ha pasado, princesa jaja.\n\nTodas nuestras peleas, todas nuestras noches en vela, todas nuestras bromas, todos los días que me maltratas y hasta el día que te rayé la pata. Y a pesar de casi matarnos en BPO, de a veces dejar de hablarnos por un rato y al final siempre terminar arreglándonos, aquí seguimos: estando juntos, apoyándonos y creando esas historias raras y locas que solo nosotros entendemos.\n\nGracias por cada momento y por seguir siendo tú. De corazón, princesa: feliz cumpleaños. 🎂✨",
+    modoCascada: "Ver todas (cascada) 📜",
+    modoPaginas: "Ver hoja por hoja 📖",
+    anterior: "← Anterior",
+    siguiente: "Siguiente →",
+    subirCarta: "↑ Volver arriba"
+  },
+  sub4: {
+    badge: "Sub 4",
+    titulo: "Cuponera de Cumpleaños",
+    mensaje: "Aquí irán tus vales de cumpleaños listos para canjear."
+  },
+  sub5: {
+    badge: "Sub 5",
+    titulo: "Sorpresa de Cumpleaños",
+    mensaje: "Aquí irá tu pastel interactivo de cumpleaños con sorpresa final."
   },
   musica: {
     subtitulo: ":3",
@@ -129,70 +137,24 @@ const TEXTOS = {
     tituloIframe: "Playlist para ti mi princesa",
     spotifyUrl: CONFIG.spotifyUrlFallback
   },
-  estados: {
-    cargando: "Conectando con sara.exe...",
-    guardando: "Guardando sara.exe...",
-    guardadoOk: "Guardado mi amor ✓",
-    tablaVacia: "No hay productos en la tabla de Supabase."
-  },
-  bienvenida: {
-    badge: "For you",
-    titulo: "¡Bienvenida mi Princesa!",
-    parrafo1: "Hola, tal vez yo no sea el mejor decorando o escribiendo, pero sé escucharte y hacerte sentir especial. Porque si este regalo no va a ser una sorpresa, lo haré tu mejor experiencia: una donde veas cuánto te aprecio, cuánto me importas y cómo, aunque no lo parezca, sí te pongo atención. Porque el que quiere puede, y aunque yo nunca podría darte un bonito detalle como los demás, yo quiero darte algo único que te recuerde a mí toda la vida, y eso es más que suficiente. Porque mis regalos no los podrá copiar nadie, princesa.",
-    parrafo2: "Tus respuestas se guardan al avanzar y puedes cerrar y volver cuando quieras, mi amor.",
-    respuestasGuardadas: "Ya tienes {cantidad} respuesta(s) guardada(s).",
-    botonEmpezar: ":3",
-    botonContinuar: "Continuar donde quedaste"
-  },
-  preguntas: {
-    categoriaPorDefecto: "General",
-    utilidad: "¿Qué tanto te sirve?",
-    deseo: "¿Qué tanto te gustaría?",
-    compatibilidad: "¿Es compatible con tu rutina?",
-    similar: "¿Tienes algo similar en casa?",
-    nota: "Nota extra",
-    placeholderNota: "Tono, textura, detalle o comentario opcional...",
-    formatoPuntaje: "{valor}/10"
-  },
-  opcionesCompatibilidad: [
-    "Sí, encaja bien",
-    "Tengo dudas",
-    "No me sirve"
-  ],
-  opcionesSimilar: [
-    "No tengo",
-    "Me queda poco",
-    "Ya tengo algo similar"
-  ],
-  botones: {
-    anterior: "Anterior",
-    siguiente: "Guardar y siguiente",
-    terminar: "Guardar y terminar",
-    saltar: "No me interesa / Saltar",
-    revisar: "Revisar respuestas"
-  },
-  final: {
-    badge: "Listo mi amor",
-    titulo: "¡Terminaste jeje!",
-    mensaje: "Todas tus respuestas quedaron guardadas y han sido escuchadas. Porque a mí me importas tú."
-  },
-personajes: {
+  personajes: {
     eren: "Porque nací en este mundo.",
     armin: "Agua en llamas, tierras de hielo, campos de arena... El que vea esas cosas será la persona más libre del mundo.",
     jinx: "Pensé que tal vez podrías quererme como antes. Aunque soy... diferente.",
     isha: ":3",
     meliodas: "No importa qué mentiras digas, no puedes engañar a tu propio corazón.",
-    ban: "Algún día, definitivamente te haré mía."
+    ban: "¿De qué me sirve ser inmortal si no puedo proteger lo que más me importa?",
+    tanjiro: "No importa cuántas veces caigas, mientras sigas levantándote, nunca habrás perdido.",
+    shinobu: "La luna es hermosa, ¿no crees?"
   }
 };
 
 const state = {
-  productos: [],
-  respuestas: {},
-  indice: 0,
-  pantalla: "hub", // "hub" | "inicio" | "tarjeta" | "final" | "sub2" | "sub3"
+  pantalla: "hub", // "hub" | "sub1" | "sub2" | "sub3" | "sub4" | "sub5"
   sub2AnimoId: "pesado",
-  sub2FraseActual: ""
+  sub2FraseActual: "",
+  sub3Pagina: 1,
+  sub3Cascada: false
 };
 
 // ==========================================
@@ -203,13 +165,6 @@ function t(ruta, fallback = "") {
     .split(".")
     .reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), TEXTOS);
   return typeof val === "string" || typeof val === "number" ? String(val) : fallback;
-}
-
-function arr(ruta) {
-  const val = ruta
-    .split(".")
-    .reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), TEXTOS);
-  return Array.isArray(val) ? val : [];
 }
 
 function fmt(texto, vars = {}) {
@@ -242,31 +197,24 @@ function subirAlTope() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function contarRespuestasValidas() {
-  const ids = new Set(state.productos.map((p) => String(p.id)));
-  return Object.keys(state.respuestas).filter((id) => ids.has(id)).length;
+function subirALaTarjeta() {
+  const card = document.getElementById("mainCard");
+  if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  else subirAlTope();
 }
 
-function detectarCategoria(nombre) {
-  const n = String(nombre || "").toLowerCase();
-  if (n.includes("shampoo")) return "Shampoo";
-  if (n.includes("acondicionador")) return "Acondicionador";
-  if (n.includes("mascarilla")) return "Mascarilla";
-  if (n.includes("tratamiento")) return "Tratamiento";
-  return t("preguntas.categoriaPorDefecto", "General");
-}
-
-function descripcionHtml(texto) {
-  const limpio = String(texto || "").trim();
-  if (!limpio) return "";
-  const match = limpio.match(/^(.*?)\s*(Ideal para:?)\s*(.*)$/is);
-  if (!match) return `<p class="desc-cuerpo">${parrafoHtml(limpio)}</p>`;
-  const cuerpo = match[1].trim();
-  const ideal = match[3].trim();
-  return `
-    ${cuerpo ? `<p class="desc-cuerpo">${parrafoHtml(cuerpo)}</p>` : ""}
-    ${ideal ? `<div class="desc-ideal"><strong>Ideal para:</strong> ${parrafoHtml(ideal)}</div>` : ""}
-  `;
+function crearContextoModulo() {
+  return {
+    config: CONFIG,
+    t,
+    fmt,
+    esc,
+    parrafoHtml,
+    setStatus,
+    navegarA,
+    botonVolverHomeHtml,
+    vincularBotonVolverHome
+  };
 }
 
 // ==========================================
@@ -276,7 +224,7 @@ function aplicarEscena(escena) {
   const izq = document.getElementById("personajeIzq");
   const der = document.getElementById("personajeDer");
 
-  document.body.classList.remove("modo-hub", "modo-sub1", "modo-sub2");
+  document.body.classList.remove("modo-hub", "modo-sub1", "modo-sub2", "modo-sub3");
 
   if (escena === "sub1") {
     document.body.classList.add("modo-sub1");
@@ -302,6 +250,18 @@ function aplicarEscena(escena) {
       der.alt = "Ban";
       der.dataset.textoRuta = "personajes.ban";
     }
+  } else if (escena === "sub3") {
+    document.body.classList.add("modo-sub3");
+    if (izq) {
+      izq.src = "./img/tanjirosub3.png";
+      izq.alt = "Tanjiro";
+      izq.dataset.textoRuta = "personajes.tanjiro";
+    }
+    if (der) {
+      der.src = "./img/shinobusub3.png";
+      der.alt = "Shinobu";
+      der.dataset.textoRuta = "personajes.shinobu";
+    }
   } else {
     document.body.classList.add("modo-hub");
     if (izq) {
@@ -318,121 +278,7 @@ function aplicarEscena(escena) {
 }
 
 // ==========================================
-// 5. CONEXIÓN CON SUPABASE (REST API)
-// ==========================================
-async function sbFetch(tabla, query = "", opciones = {}) {
-  const base = CONFIG.supabaseUrl.replace(/\/+$/, "").replace(/\/rest\/v1$/i, "");
-  const url = `${base}/rest/v1/${encodeURIComponent(tabla)}${query ? `?${query}` : ""}`;
-  const headers = {
-    apikey: CONFIG.supabaseKey,
-    "Content-Type": "application/json",
-    ...(opciones.headers || {})
-  };
-  if (!CONFIG.supabaseKey.startsWith("sb_publishable_")) {
-    headers.Authorization = `Bearer ${CONFIG.supabaseKey}`;
-  }
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-  try {
-    return await fetch(url, { ...opciones, headers, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function leerErrorSupabase(resp) {
-  try {
-    const txt = await resp.text();
-    const json = JSON.parse(txt);
-    return json.message || json.hint || txt;
-  } catch {
-    return `HTTP ${resp.status}`;
-  }
-}
-
-async function cargarProductos() {
-  const c = DB.colsProductos;
-  const cols = [c.id, c.nombre, c.imagen, c.descripcion].filter(Boolean).join(",");
-  const resp = await sbFetch(DB.tablaProductos, `select=${cols}&order=${c.id}.asc`);
-
-  if (!resp.ok) {
-    const detalle = await leerErrorSupabase(resp);
-    throw new Error(`Tabla "${DB.tablaProductos}": ${detalle}`);
-  }
-
-  const data = await resp.json();
-  state.productos = (Array.isArray(data) ? data : []).map((row) => ({
-    id: row[c.id],
-    nombre: c.nombre ? row[c.nombre] ?? "" : "",
-    imagen: c.imagen ? row[c.imagen] ?? "" : "",
-    descripcion: c.descripcion ? row[c.descripcion] ?? "" : ""
-  }));
-}
-
-async function cargarRespuestasPrevias() {
-  const c = DB.colsRespuestas;
-  const cols = [c.productoId, c.utilidad, c.deseo, c.compatibilidad, c.similar, c.nota]
-    .filter(Boolean)
-    .join(",");
-
-  const resp = await sbFetch(DB.tablaRespuestas, `select=${cols}`);
-  if (!resp.ok) {
-    const detalle = await leerErrorSupabase(resp);
-    return `Aviso en "${DB.tablaRespuestas}": ${detalle}`;
-  }
-
-  const data = await resp.json();
-  state.respuestas = {};
-  if (Array.isArray(data)) {
-    for (const row of data) {
-      const id = row[c.productoId];
-      if (id !== undefined && id !== null) {
-        state.respuestas[String(id)] = {
-          utilidad: c.utilidad ? row[c.utilidad] : null,
-          deseo: c.deseo ? row[c.deseo] : null,
-          compatibilidad: c.compatibilidad ? row[c.compatibilidad] : null,
-          similar: c.similar ? row[c.similar] : null,
-          nota: c.nota ? row[c.nota] ?? "" : ""
-        };
-      }
-    }
-  }
-  return "";
-}
-
-async function guardarEnSupabase(prodId, datos) {
-  const c = DB.colsRespuestas;
-  const payload = {};
-  if (c.productoId) payload[c.productoId] = prodId;
-  if (c.utilidad) payload[c.utilidad] = datos.utilidad;
-  if (c.deseo) payload[c.deseo] = datos.deseo;
-  if (c.compatibilidad) payload[c.compatibilidad] = datos.compatibilidad;
-  if (c.similar) payload[c.similar] = datos.similar;
-  if (c.nota) payload[c.nota] = datos.nota;
-  if (c.actualizadoEn) payload[c.actualizadoEn] = new Date().toISOString();
-
-  setStatus(t("estados.guardando"));
-
-  const resp = await sbFetch(DB.tablaRespuestas, `on_conflict=${encodeURIComponent(c.productoId)}`, {
-    method: "POST",
-    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-    body: JSON.stringify(payload)
-  });
-
-  if (!resp.ok) {
-    const detalle = await leerErrorSupabase(resp);
-    setStatus(`Error al guardar (${DB.tablaRespuestas}): ${detalle}`, "error");
-    return false;
-  }
-
-  state.respuestas[String(prodId)] = datos;
-  setStatus(t("estados.guardadoOk"), "ok");
-  return true;
-}
-
-// ==========================================
-// 6. MÚSICA Y PERSONAJES
+// 5. MÚSICA Y PERSONAJES
 // ==========================================
 function configurarMusica() {
   const btn = document.getElementById("toggleMusicBtn");
@@ -509,7 +355,7 @@ function configurarPersonajes() {
 }
 
 // ==========================================
-// 7. NAVEGACIÓN ENTRE HUB Y SUBPÁGINAS
+// 6. NAVEGACIÓN ENTRE HUB Y SUBPÁGINAS
 // ==========================================
 function navegarA(rutaHash) {
   const destino = rutaHash.startsWith("#") ? rutaHash : `#${rutaHash}`;
@@ -521,16 +367,24 @@ function navegarA(rutaHash) {
   subirAlTope();
 }
 
-function renderSegunHash(mantenerEstado = false) {
-  const hash = (window.location.hash || "#home").toLowerCase();
-  if (hash === "#skincare") {
-    renderBienvenida(mantenerEstado);
-  } else if (hash === "#sub2") {
+function renderSegunHash() {
+  let hash = (window.location.hash || "#home").toLowerCase();
+  try {
+    hash = decodeURIComponent(hash);
+  } catch {}
+
+  if (hash === "#preguntas" || hash === "#sub1" || hash === "#skincare") {
+    renderSub1();
+  } else if (hash === "#frases-para-ti" || hash === "#frases para ti") {
     renderSub2();
-  } else if (hash === "#sub3") {
-    renderSubpaginaExtra("sub3");
+  } else if (hash === "#100-razones" || hash === "#100 razones") {
+    renderSub3();
+  } else if (hash === "#sub4") {
+    renderSubPlaceholder("sub4");
+  } else if (hash === "#sub5") {
+    renderSubPlaceholder("sub5");
   } else {
-    renderHub(mantenerEstado);
+    renderHub();
   }
 }
 
@@ -551,7 +405,7 @@ function vincularBotonVolverHome() {
 }
 
 // ==========================================
-// 8. RENDERIZADO DE PANTALLAS
+// 7. RENDERIZADO DE PANTALLAS
 // ==========================================
 function actualizarProgreso() {
   const el = document.getElementById("progresoText");
@@ -559,38 +413,38 @@ function actualizarProgreso() {
 
   if (state.pantalla === "hub") {
     el.textContent = t("hub.headerPill");
+  } else if (state.pantalla === "sub1") {
+    el.textContent = t("sub1.headerPill");
   } else if (state.pantalla === "sub2") {
     el.textContent = t("sub2.titulo");
   } else if (state.pantalla === "sub3") {
-    el.textContent = t("sub3.titulo");
-  } else if (state.pantalla === "final") {
-    el.textContent = t("header.completado");
-  } else if (!state.productos.length) {
-    el.textContent = t("header.sinProductos");
-  } else if (state.pantalla === "inicio") {
-    el.textContent = fmt(t("header.productosListos"), { total: state.productos.length });
-  } else {
-    el.textContent = fmt(t("header.progresoProducto"), {
-      actual: state.indice + 1,
-      total: state.productos.length
-    });
+    const total = TEXTOS.sub3.totalPaginas || 12;
+    if (state.sub3Cascada) {
+      el.textContent = t("sub3.todasPaginas");
+    } else if (state.sub3Pagina > total) {
+      el.textContent = t("sub3.notaFinalPill");
+    } else {
+      el.textContent = fmt(t("sub3.paginaActual"), {
+        actual: state.sub3Pagina,
+        total
+      });
+    }
+  } else if (state.pantalla === "sub4") {
+    el.textContent = t("sub4.titulo");
+  } else if (state.pantalla === "sub5") {
+    el.textContent = t("sub5.titulo");
   }
 }
 
-function renderHub(mantenerEstado = false) {
+function renderHub() {
   state.pantalla = "hub";
   aplicarEscena("hub");
   document.body.classList.remove("final-iluminado");
   actualizarProgreso();
+  setStatus("");
 
+  const badgeSub1 = window.Sub1 ? window.Sub1.obtenerBadgeHub() : "5 vs 5";
   const card = document.getElementById("mainCard");
-  const total = state.productos.length;
-  const contestadas = contarRespuestasValidas();
-  const badgeSkinCare = total
-    ? contestadas > 0
-      ? `${contestadas}/${total} listas`
-      : `${total} productos`
-    : "Cargando...";
 
   card.innerHTML = `
     <div class="card-progress-track">
@@ -602,10 +456,10 @@ function renderHub(mantenerEstado = false) {
       <p class="card-parrafo">${parrafoHtml(t("hub.descripcion"))}</p>
 
       <div class="hub-grid">
-        <button type="button" class="hub-btn destacado" id="btnIrSkinCare">
+        <button type="button" class="hub-btn destacado" id="btnIrSub1">
           <div class="hub-btn-top">
             <span class="hub-btn-title">${esc(t("hub.sub1Titulo"))}</span>
-            <span class="hub-btn-badge cyan">${esc(badgeSkinCare)}</span>
+            <span class="hub-btn-badge cyan">${esc(badgeSub1)}</span>
           </div>
           <span class="hub-btn-desc">${esc(t("hub.sub1Desc"))}</span>
         </button>
@@ -618,22 +472,50 @@ function renderHub(mantenerEstado = false) {
           <span class="hub-btn-desc">${esc(t("hub.sub2Desc"))}</span>
         </button>
 
-        <button type="button" class="hub-btn" id="btnIrSub3">
+        <button type="button" class="hub-btn destacado" id="btnIrSub3">
           <div class="hub-btn-top">
             <span class="hub-btn-title">${esc(t("hub.sub3Titulo"))}</span>
             <span class="hub-btn-badge">${esc(t("hub.sub3Badge"))}</span>
           </div>
           <span class="hub-btn-desc">${esc(t("hub.sub3Desc"))}</span>
         </button>
+
+        <button type="button" class="hub-btn" id="btnIrSub4">
+          <div class="hub-btn-top">
+            <span class="hub-btn-title">${esc(t("hub.sub4Titulo"))}</span>
+            <span class="hub-btn-badge">${esc(t("hub.sub4Badge"))}</span>
+          </div>
+          <span class="hub-btn-desc">${esc(t("hub.sub4Desc"))}</span>
+        </button>
+
+        <button type="button" class="hub-btn" id="btnIrSub5">
+          <div class="hub-btn-top">
+            <span class="hub-btn-title">${esc(t("hub.sub5Titulo"))}</span>
+            <span class="hub-btn-badge">${esc(t("hub.sub5Badge"))}</span>
+          </div>
+          <span class="hub-btn-desc">${esc(t("hub.sub5Desc"))}</span>
+        </button>
       </div>
     </div>
   `;
 
-  if (!mantenerEstado) setStatus("");
+  document.getElementById("btnIrSub1")?.addEventListener("click", () => navegarA("#preguntas"));
+  document.getElementById("btnIrSub2")?.addEventListener("click", () => navegarA("#frases-para-ti"));
+  document.getElementById("btnIrSub3")?.addEventListener("click", () => navegarA("#100-razones"));
+  document.getElementById("btnIrSub4")?.addEventListener("click", () => navegarA("#sub4"));
+  document.getElementById("btnIrSub5")?.addEventListener("click", () => navegarA("#sub5"));
+}
 
-  document.getElementById("btnIrSkinCare")?.addEventListener("click", () => navegarA("#skincare"));
-  document.getElementById("btnIrSub2")?.addEventListener("click", () => navegarA("#sub2"));
-  document.getElementById("btnIrSub3")?.addEventListener("click", () => navegarA("#sub3"));
+function renderSub1() {
+  state.pantalla = "sub1";
+  aplicarEscena("sub1");
+  document.body.classList.remove("final-iluminado");
+  actualizarProgreso();
+  setStatus("");
+
+  if (window.Sub1) {
+    window.Sub1.render(crearContextoModulo());
+  }
 }
 
 function elegirFraseSinRepetir(lista) {
@@ -691,10 +573,14 @@ function renderSub2() {
       <button type="button" id="btnSub2Otra" class="sub2-random-btn">
         ${esc(t("sub2.botonOtra"))}
       </button>
+      <button type="button" id="btnSub2Home" class="secondary" style="width:100%;margin-top:10px;">
+        ${esc(t("hub.volver"))}
+      </button>
     </div>
   `;
 
   vincularBotonVolverHome();
+  document.getElementById("btnSub2Home")?.addEventListener("click", () => navegarA("#home"));
 
   const actualizarCajaFrase = (etiqueta, frase, pd) => {
     state.sub2FraseActual = frase;
@@ -740,7 +626,132 @@ function renderSub2() {
   });
 }
 
-function renderSubpaginaExtra(clave) {
+function tarjetaFinalSub3Html() {
+  return `
+    <div class="sub3-final-card">
+      <span class="sub3-final-badge">${esc(t("sub3.notaFinalBadge"))}</span>
+      <h3 class="sub3-final-title">${esc(t("sub3.notaFinalTitulo"))}</h3>
+      <p class="sub3-final-text">${parrafoHtml(t("sub3.notaFinalTexto"))}</p>
+    </div>
+  `;
+}
+
+function renderSub3() {
+  state.pantalla = "sub3";
+  aplicarEscena("sub3");
+  document.body.classList.remove("final-iluminado");
+  actualizarProgreso();
+  setStatus("");
+
+  const total = TEXTOS.sub3.totalPaginas || 12;
+  const totalConFinal = total + 1;
+  const esUltima = state.sub3Pagina >= totalConFinal;
+  const carpeta = TEXTOS.sub3.rutaCarpeta || "./img/";
+  const ext = TEXTOS.sub3.extension || ".png";
+  const porcentaje = state.sub3Cascada
+    ? 100
+    : Math.round((state.sub3Pagina / totalConFinal) * 100);
+
+  let paginasHtml = "";
+  if (state.sub3Cascada) {
+    for (let i = 1; i <= total; i++) {
+      paginasHtml += `
+        <div class="sub3-page-frame">
+          <img src="${esc(`${carpeta}${i}${ext}`)}" alt="Página ${i} de ${total}" class="sub3-page-img" loading="lazy" />
+          <div class="sub3-page-footer-tag">${esc(fmt(t("sub3.paginaActual"), { actual: i, total }))}</div>
+        </div>
+      `;
+    }
+    paginasHtml += tarjetaFinalSub3Html();
+  } else if (state.sub3Pagina <= total) {
+    const n = state.sub3Pagina;
+    paginasHtml = `
+      <div class="sub3-page-frame">
+        <img src="${esc(`${carpeta}${n}${ext}`)}" alt="Página ${n} de ${total}" class="sub3-page-img" />
+      </div>
+    `;
+  } else {
+    paginasHtml = tarjetaFinalSub3Html();
+  }
+
+  const pillTexto = state.sub3Cascada
+    ? t("sub3.todasPaginas")
+    : state.sub3Pagina > total
+      ? t("sub3.notaFinalPill")
+      : fmt(t("sub3.paginaActual"), { actual: state.sub3Pagina, total });
+
+  const card = document.getElementById("mainCard");
+  card.innerHTML = `
+    <div class="card-progress-track">
+      <div class="card-progress-fill" style="width:${porcentaje}%"></div>
+    </div>
+    <div class="card-anim">
+      ${botonVolverHomeHtml()}
+      <span class="card-badge">${esc(t("sub3.badge"))}</span>
+      <h2 class="card-title">${esc(t("sub3.titulo"))}</h2>
+      <p class="card-parrafo">${parrafoHtml(t("sub3.intro"))}</p>
+
+      <div class="sub3-toolbar">
+        <span class="sub3-page-pill">${esc(pillTexto)}</span>
+        <button type="button" class="sub3-mode-btn" id="btnSub3Modo">
+          ${esc(state.sub3Cascada ? t("sub3.modoPaginas") : t("sub3.modoCascada"))}
+        </button>
+      </div>
+
+      <div class="sub3-pages-wrap">
+        ${paginasHtml}
+      </div>
+
+      ${
+        state.sub3Cascada
+          ? `
+            <button type="button" class="primary" id="btnSub3Arriba" style="width:100%;">${esc(t("sub3.subirCarta"))}</button>
+            <button type="button" class="secondary" id="btnSub3Home" style="width:100%;margin-top:10px;">${esc(t("hub.volver"))}</button>
+          `
+          : `
+            <div class="nav">
+              <button type="button" class="secondary" id="btnSub3Ant" ${state.sub3Pagina <= 1 ? "disabled" : ""}>
+                ${esc(t("sub3.anterior"))}
+              </button>
+              <button type="button" class="primary" id="btnSub3Sig">
+                ${esc(esUltima ? t("hub.volver") : t("sub3.siguiente"))}
+              </button>
+            </div>
+          `
+      }
+    </div>
+  `;
+
+  vincularBotonVolverHome();
+
+  document.getElementById("btnSub3Modo")?.addEventListener("click", () => {
+    state.sub3Cascada = !state.sub3Cascada;
+    renderSub3();
+  });
+
+  document.getElementById("btnSub3Ant")?.addEventListener("click", () => {
+    if (state.sub3Pagina > 1) {
+      state.sub3Pagina -= 1;
+      renderSub3();
+      subirALaTarjeta();
+    }
+  });
+
+  document.getElementById("btnSub3Sig")?.addEventListener("click", () => {
+    if (state.sub3Pagina < totalConFinal) {
+      state.sub3Pagina += 1;
+      renderSub3();
+      subirALaTarjeta();
+    } else {
+      navegarA("#home");
+    }
+  });
+
+  document.getElementById("btnSub3Arriba")?.addEventListener("click", () => subirALaTarjeta());
+  document.getElementById("btnSub3Home")?.addEventListener("click", () => navegarA("#home"));
+}
+
+function renderSubPlaceholder(clave) {
   state.pantalla = clave;
   aplicarEscena("hub");
   document.body.classList.remove("final-iluminado");
@@ -759,7 +770,7 @@ function renderSubpaginaExtra(clave) {
       <div class="sub-placeholder-box">
         ${parrafoHtml(t(`${clave}.mensaje`))}
       </div>
-      <button type="button" id="btnRegresarHub" class="primary" style="width:100%;">
+      <button type="button" id="btnRegresarHub" class="secondary" style="width:100%;">
         ${esc(t("hub.volver"))}
       </button>
     </div>
@@ -769,309 +780,8 @@ function renderSubpaginaExtra(clave) {
   document.getElementById("btnRegresarHub")?.addEventListener("click", () => navegarA("#home"));
 }
 
-function renderBienvenida(mantenerEstado = false) {
-  state.pantalla = "inicio";
-  aplicarEscena("sub1");
-  document.body.classList.remove("final-iluminado");
-  actualizarProgreso();
-
-  const card = document.getElementById("mainCard");
-  const contestadas = contarRespuestasValidas();
-  const hayProductos = state.productos.length > 0;
-  const tieneParcial = hayProductos && contestadas > 0 && contestadas < state.productos.length;
-  const porcentajeInicial = hayProductos
-    ? Math.round((contestadas / state.productos.length) * 100)
-    : 0;
-
-  card.innerHTML = `
-    <div class="card-progress-track">
-      <div class="card-progress-fill" style="width:${porcentajeInicial}%"></div>
-    </div>
-    <div class="card-anim">
-      ${botonVolverHomeHtml()}
-      <span class="card-badge">${esc(t("bienvenida.badge"))}</span>
-      <h2 class="card-title">${esc(t("bienvenida.titulo"))}</h2>
-      <p class="card-parrafo">${parrafoHtml(t("bienvenida.parrafo1"))}</p>
-      <p class="card-parrafo">${parrafoHtml(t("bienvenida.parrafo2"))}</p>
-      ${
-        contestadas > 0
-          ? `<p class="card-meta">${esc(fmt(t("bienvenida.respuestasGuardadas"), { cantidad: contestadas }))}</p>`
-          : ""
-      }
-      <button type="button" id="btnEmpezar" class="primary" style="width:100%;" ${hayProductos ? "" : "disabled"}>
-        ${esc(t("bienvenida.botonEmpezar"))}
-      </button>
-      ${
-        tieneParcial
-          ? `<button type="button" id="btnContinuar" class="secondary" style="width:100%;margin-top:10px;">${esc(t("bienvenida.botonContinuar"))}</button>`
-          : ""
-      }
-    </div>
-  `;
-
-  if (!mantenerEstado) setStatus("");
-  vincularBotonVolverHome();
-
-  document.getElementById("btnEmpezar")?.addEventListener("click", () => {
-    state.indice = 0;
-    renderTarjeta();
-    subirAlTope();
-  });
-
-  document.getElementById("btnContinuar")?.addEventListener("click", () => {
-    const idx = state.productos.findIndex((p) => !state.respuestas[String(p.id)]);
-    state.indice = idx >= 0 ? idx : 0;
-    renderTarjeta();
-    subirAlTope();
-  });
-}
-
-function renderTarjeta(mantenerEstado = false) {
-  state.pantalla = "tarjeta";
-  aplicarEscena("sub1");
-  document.body.classList.remove("final-iluminado");
-  actualizarProgreso();
-
-  const card = document.getElementById("mainCard");
-  const prod = state.productos[state.indice];
-  if (!prod) {
-    card.innerHTML = `
-      <div class="card-anim">
-        ${botonVolverHomeHtml()}
-        <p class="card-parrafo">${esc(t("estados.tablaVacia"))}</p>
-      </div>
-    `;
-    vincularBotonVolverHome();
-    return;
-  }
-
-  const prev = state.respuestas[String(prod.id)] || {};
-  const utilidad = prev.utilidad ?? 5;
-  const deseo = prev.deseo ?? 5;
-  const compat = prev.compatibilidad ?? "";
-  const similar = prev.similar ?? "";
-  const nota = prev.nota ?? "";
-
-  const formatoScore = t("preguntas.formatoPuntaje", "{valor}/10");
-  const descLimpia = prod.descripcion.trim();
-  const descLarga = descLimpia.length > 155;
-  const esUltimo = state.indice >= state.productos.length - 1;
-  const porcentaje = Math.round(((state.indice + 1) / state.productos.length) * 100);
-
-  const botonesGrupo = (grupo, lista, activo) =>
-    lista
-      .map(
-        (op) =>
-          `<button type="button" class="opt-btn${String(op) === String(activo) ? " active" : ""}" data-grupo="${grupo}" data-valor="${esc(op)}">${esc(op)}</button>`
-      )
-      .join("");
-
-  card.innerHTML = `
-    <div class="card-progress-track">
-      <div class="card-progress-fill" style="width:${porcentaje}%"></div>
-    </div>
-    <div class="card-anim">
-      ${botonVolverHomeHtml()}
-
-      <div class="card-top">
-        <span class="card-badge">${esc(detectarCategoria(prod.nombre))}</span>
-        <span class="card-index-pill">#${state.indice + 1} / ${state.productos.length}</span>
-      </div>
-
-      <h2 class="card-title">${esc(prod.nombre)}</h2>
-
-      ${
-        prod.imagen
-          ? `<div class="contenedor-imagen"><img src="${esc(prod.imagen)}" alt="${esc(prod.nombre)}" class="imagen-zoom" onerror="this.parentElement.style.display='none'" /></div>`
-          : ""
-      }
-
-      ${
-        descLimpia
-          ? `
-            <div class="producto-descripcion-box">
-              <div class="producto-descripcion-titulo">Sobre este producto</div>
-              <div class="producto-descripcion-contenido${descLarga ? " colapsada" : ""}" id="descContenido">
-                ${descripcionHtml(descLimpia)}
-              </div>
-              ${descLarga ? `<button type="button" class="desc-toggle-btn" id="btnDesc">Ver descripción completa</button>` : ""}
-            </div>
-          `
-          : ""
-      }
-
-      <hr class="card-divider" />
-
-      <div class="question">
-        <div class="question-label">
-          <span>1. ${esc(t("preguntas.utilidad"))}</span>
-          <span class="score-pill" id="utilidadVal">${esc(fmt(formatoScore, { valor: utilidad }))}</span>
-        </div>
-        <input type="range" id="utilidadRange" min="1" max="10" value="${esc(utilidad)}" />
-      </div>
-
-      <div class="question">
-        <div class="question-label">
-          <span>2. ${esc(t("preguntas.deseo"))}</span>
-          <span class="score-pill" id="deseoVal">${esc(fmt(formatoScore, { valor: deseo }))}</span>
-        </div>
-        <input type="range" id="deseoRange" min="1" max="10" value="${esc(deseo)}" />
-      </div>
-
-      <div class="question">
-        <div class="question-label"><span>3. ${esc(t("preguntas.compatibilidad"))}</span></div>
-        <div class="options">${botonesGrupo("compatibilidad", arr("opcionesCompatibilidad"), compat)}</div>
-      </div>
-
-      <div class="question">
-        <div class="question-label"><span>4. ${esc(t("preguntas.similar"))}</span></div>
-        <div class="options">${botonesGrupo("similar", arr("opcionesSimilar"), similar)}</div>
-      </div>
-
-      <div class="question">
-        <div class="question-label"><span>5. ${esc(t("preguntas.nota"))}</span></div>
-        <textarea id="notaInput" maxlength="500" placeholder="${esc(t("preguntas.placeholderNota"))}">${esc(nota)}</textarea>
-      </div>
-
-      <div class="skip-row">
-        <button type="button" class="skip-btn" id="btnSaltar">${esc(t("botones.saltar"))}</button>
-      </div>
-
-      <div class="nav">
-        <button type="button" class="secondary" id="btnAnterior" ${state.indice === 0 ? "disabled" : ""}>
-          ${esc(t("botones.anterior"))}
-        </button>
-        <button type="button" class="primary" id="btnSiguiente">
-          ${esc(esUltimo ? t("botones.terminar") : t("botones.siguiente"))}
-        </button>
-      </div>
-    </div>
-  `;
-
-  if (!mantenerEstado) setStatus("");
-  vincularBotonVolverHome();
-
-  // Toggle descripción
-  document.getElementById("btnDesc")?.addEventListener("click", (e) => {
-    const box = document.getElementById("descContenido");
-    const colapsada = box.classList.toggle("colapsada");
-    e.currentTarget.textContent = colapsada ? "Ver descripción completa" : "Ver menos";
-  });
-
-  // Sliders en vivo
-  const uRange = document.getElementById("utilidadRange");
-  uRange?.addEventListener("input", () => {
-    document.getElementById("utilidadVal").textContent = fmt(formatoScore, { valor: uRange.value });
-  });
-
-  const dRange = document.getElementById("deseoRange");
-  dRange?.addEventListener("input", () => {
-    document.getElementById("deseoVal").textContent = fmt(formatoScore, { valor: dRange.value });
-  });
-
-  // Selección de botones
-  card.querySelectorAll(".opt-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const grupo = btn.dataset.grupo;
-      card.querySelectorAll(`.opt-btn[data-grupo="${grupo}"]`).forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-    });
-  });
-
-  const leerFormulario = () => ({
-    utilidad: Number(document.getElementById("utilidadRange").value),
-    deseo: Number(document.getElementById("deseoRange").value),
-    compatibilidad: card.querySelector('[data-grupo="compatibilidad"].active')?.dataset.valor || null,
-    similar: card.querySelector('[data-grupo="similar"].active')?.dataset.valor || null,
-    nota: document.getElementById("notaInput").value.trim()
-  });
-
-  const btnAnt = document.getElementById("btnAnterior");
-  const btnSig = document.getElementById("btnSiguiente");
-  const btnSal = document.getElementById("btnSaltar");
-
-  const bloquear = (flag) => {
-    btnAnt.disabled = flag || state.indice === 0;
-    btnSig.disabled = flag;
-    btnSal.disabled = flag;
-  };
-
-  const avanzar = () => {
-    if (state.indice < state.productos.length - 1) {
-      state.indice += 1;
-      renderTarjeta(true);
-    } else {
-      renderFinal();
-    }
-    subirAlTope();
-  };
-
-  btnAnt.addEventListener("click", async () => {
-    if (state.indice <= 0) return;
-    bloquear(true);
-    await guardarEnSupabase(prod.id, leerFormulario());
-    state.indice -= 1;
-    renderTarjeta(true);
-    subirAlTope();
-  });
-
-  btnSig.addEventListener("click", async () => {
-    bloquear(true);
-    const ok = await guardarEnSupabase(prod.id, leerFormulario());
-    if (ok) avanzar();
-    else bloquear(false);
-  });
-
-  btnSal.addEventListener("click", async () => {
-    bloquear(true);
-    const ok = await guardarEnSupabase(prod.id, {
-      utilidad: null,
-      deseo: null,
-      compatibilidad: "No me interesa",
-      similar: null,
-      nota: document.getElementById("notaInput").value.trim()
-    });
-    if (ok) avanzar();
-    else bloquear(false);
-  });
-}
-
-function renderFinal() {
-  state.pantalla = "final";
-  aplicarEscena("sub1");
-  document.body.classList.add("final-iluminado");
-  actualizarProgreso();
-
-  const card = document.getElementById("mainCard");
-  card.innerHTML = `
-    <div class="card-progress-track">
-      <div class="card-progress-fill" style="width:100%"></div>
-    </div>
-    <div class="card-anim">
-      ${botonVolverHomeHtml()}
-      <span class="card-badge">${esc(t("final.badge"))}</span>
-      <h2 class="card-title">${esc(t("final.titulo"))}</h2>
-      <p class="card-parrafo">${parrafoHtml(t("final.mensaje"))}</p>
-      <button type="button" id="btnRevisar" class="primary" style="width:100%;">
-        ${esc(t("botones.revisar"))}
-      </button>
-      <button type="button" id="btnFinalHome" class="secondary" style="width:100%;margin-top:10px;">
-        ${esc(t("hub.volver"))}
-      </button>
-    </div>
-  `;
-
-  vincularBotonVolverHome();
-  document.getElementById("btnFinalHome")?.addEventListener("click", () => navegarA("#home"));
-  document.getElementById("btnRevisar")?.addEventListener("click", () => {
-    state.indice = 0;
-    renderTarjeta();
-    subirAlTope();
-  });
-}
-
 // ==========================================
-// 9. ARRANQUE
+// 8. ARRANQUE
 // ==========================================
 async function init() {
   document.title = t("meta.tituloPestana");
@@ -1088,23 +798,12 @@ async function init() {
   configurarPersonajes();
   window.addEventListener("hashchange", () => renderSegunHash());
 
-  setStatus(t("estados.cargando"));
-  renderSegunHash(true);
+  renderSegunHash();
 
-  try {
-    await cargarProductos();
-    const avisoRespuestas = await cargarRespuestasPrevias();
-    if (avisoRespuestas) {
-      if (state.pantalla === "hub" || state.pantalla === "inicio") renderSegunHash(true);
-      setStatus(avisoRespuestas, "error");
-    } else {
-      if (state.pantalla === "hub" || state.pantalla === "inicio") renderSegunHash(false);
-      else setStatus("");
-    }
-  } catch (err) {
-    console.error(err);
-    if (state.pantalla === "hub" || state.pantalla === "inicio") renderSegunHash(true);
-    setStatus(err.message || "Error al conectar con Supabase.", "error");
+  if (window.Sub1) {
+    await window.Sub1.cargarDatos(crearContextoModulo(), true);
+    if (state.pantalla === "hub") renderHub();
+    else if (state.pantalla === "sub1") renderSub1();
   }
 }
 
