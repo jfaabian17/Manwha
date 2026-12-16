@@ -30,7 +30,7 @@ const DB = {
 };
 
 const state = {
-  textos: TEXTOS_DEFAULT,
+ textos: {},
   productos: [],
   respuestas: {},
   indice: 0,
