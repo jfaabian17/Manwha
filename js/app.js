@@ -176,11 +176,13 @@ const TEXTOS = {
     titulo: "¡Terminaste jeje!",
     mensaje: "Todas tus respuestas quedaron guardadas y han sido escuchadas. Porque a mí me importas tú."
   },
-  personajes: {
+personajes: {
     eren: "Porque nací en este mundo.",
     armin: "Agua en llamas, tierras de hielo, campos de arena... El que vea esas cosas será la persona más libre del mundo.",
     jinx: "Pensé que tal vez podrías quererme como antes. Aunque soy... diferente.",
-    isha: ":3"
+    isha: ":3",
+    meliodas: "No importa qué mentiras digas, no puedes engañar a tu propio corazón.",
+    ban: "Algún día, definitivamente te haré mía."
   }
 };
 
@@ -288,8 +290,20 @@ function aplicarEscena(escena) {
       der.alt = "Isha";
       der.dataset.textoRuta = "personajes.isha";
     }
+  } else if (escena === "sub2") {
+    document.body.classList.add("modo-sub2");
+    if (izq) {
+      izq.src = "./img/maliodassub2.png";
+      izq.alt = "Meliodas";
+      izq.dataset.textoRuta = "personajes.meliodas";
+    }
+    if (der) {
+      der.src = "./img/vansub2.png";
+      der.alt = "Ban";
+      der.dataset.textoRuta = "personajes.ban";
+    }
   } else {
-    document.body.classList.add(escena === "sub2" ? "modo-sub2" : "modo-hub");
+    document.body.classList.add("modo-hub");
     if (izq) {
       izq.src = "./img/erenhub.png";
       izq.alt = "Eren";

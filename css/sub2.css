@@ -1,10 +1,10 @@
 /* ==========================================
    ESTILOS EXCLUSIVOS PARA SUB 2
-   "Ábrelo cuando lo necesites"
+   "Ábrelo cuando lo necesites" (Nanatsu no Taizai)
    ========================================== */
 
 body.modo-sub2 {
-  --bg-image: url("../img/backhub.jpg");
+  --bg-image: url("../img/backsub2.jpg");
   --bg-top: rgba(14, 16, 30, 0.45);
   --bg-bottom: rgba(18, 15, 28, 0.72);
   --sub2-gold: #fbbf24;
@@ -14,6 +14,23 @@ body.modo-sub2 {
   --sub2-grad-hover: linear-gradient(135deg, #fde68a 0%, #fbbf24 50%, #fda4af 100%);
   --sub2-soft: rgba(251, 191, 36, 0.14);
   --sub2-border: rgba(251, 191, 36, 0.34);
+}
+
+/* Tamaño y posición de Meliodas y Ban en Sub 2 */
+body.modo-sub2 .personaje-izq {
+  left: -8px;
+  bottom: -10px;
+  height: 68vh;
+  max-height: none;
+  max-width: 38vw;
+}
+
+body.modo-sub2 .personaje-der {
+  right: -8px;
+  bottom: -10px;
+  height: 70vh;
+  max-height: none;
+  max-width: 38vw;
 }
 
 /* Adaptación de acentos principales cuando está activa Sub 2 */
