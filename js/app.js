@@ -601,6 +601,7 @@ function renderTarjeta(mantenerEstado = false) {
     } else {
       renderFinal();
     }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   btnAnt.addEventListener("click", async () => {
