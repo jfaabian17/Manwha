@@ -740,3 +740,97 @@ button:disabled {
     animation: none;
   }
 }
+
+/* ==========================================
+   PALETA EXCLUSIVA PARA EL HUB (ATTACK ON TITAN)
+   Verde esmeralda + Azul cielo + Dorado arena
+   ========================================== */
+body.modo-hub {
+  --hub-emerald: #34d399;
+  --hub-emerald-strong: #10b981;
+  --hub-sky: #38bdf8;
+  --hub-sand: #fcd34d;
+  --hub-grad: linear-gradient(90deg, #10b981 0%, #34d399 48%, #38bdf8 100%);
+  --hub-emerald-soft: rgba(16, 185, 129, 0.16);
+  --hub-sky-soft: rgba(56, 189, 248, 0.15);
+  --hub-sand-soft: rgba(251, 191, 36, 0.14);
+  --hub-border: rgba(52, 211, 153, 0.3);
+}
+
+body.modo-hub h1 {
+  border-color: rgba(52, 211, 153, 0.34);
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(16, 185, 129, 0.32);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(52, 211, 153, 0.16);
+}
+
+body.modo-hub #progresoText {
+  border-color: rgba(52, 211, 153, 0.36);
+}
+
+body.modo-hub .music-box,
+body.modo-hub .card {
+  border-color: var(--hub-border);
+  box-shadow:
+    var(--shadow),
+    0 0 28px rgba(16, 185, 129, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.modo-hub .card-progress-fill {
+  background: var(--hub-grad);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+}
+
+body.modo-hub .card-badge {
+  background: var(--hub-emerald-soft);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.38);
+}
+
+body.modo-hub .music-toggle {
+  background: var(--hub-emerald-soft);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.36);
+}
+
+@media (hover: hover) {
+  body.modo-hub .music-toggle:hover {
+    background: var(--hub-sky-soft);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+}
+
+body.modo-hub .hub-btn.destacado {
+  border-color: rgba(52, 211, 153, 0.38);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(56, 189, 248, 0.09) 100%);
+}
+
+@media (hover: hover) {
+  body.modo-hub .hub-btn:hover {
+    border-color: var(--hub-emerald);
+    box-shadow:
+      0 10px 24px rgba(0, 0, 0, 0.35),
+      0 0 18px rgba(52, 211, 153, 0.22);
+  }
+}
+
+body.modo-hub .hub-btn-badge {
+  background: var(--hub-sand-soft);
+  color: var(--hub-sand);
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+body.modo-hub .hub-btn-badge.cyan {
+  background: var(--hub-emerald-soft);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.36);
+}
+
+body.modo-hub .status {
+  border-color: rgba(52, 211, 153, 0.28);
+}

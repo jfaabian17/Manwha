@@ -50,17 +50,72 @@ const TEXTOS = {
     volver: "← Volver al inicio",
     sub1Titulo: "✨ Línea de Skin Care",
     sub1Desc: "Califica tus productos favoritos y cuéntame cuáles te sirven más.",
-    sub2Titulo: "🎀 Sub 2",
-    sub2Desc: "Espacio reservado para la segunda sorpresa.",
-    sub2Badge: "Próximamente",
+    sub2Titulo: "💌 Ábrelo cuando lo necesites",
+    sub2Desc: "Frases y recordatorios para cuando tengas un día pesado o necesites ánimo.",
+    sub2Badge: "Para ti :3",
     sub3Titulo: "🌙 Sub 3",
     sub3Desc: "Espacio reservado para la tercera sorpresa.",
     sub3Badge: "Próximamente"
   },
   sub2: {
-    badge: "Sub 2",
-    titulo: "Subpágina 2",
-    mensaje: "Aquí irá el contenido de tu segunda sección. Cuando quieras programarla, solo la armamos aquí mismo."
+    badge: "Refugio :3",
+    titulo: "Ábrelo cuando lo necesites",
+    intro: "No importa qué tan pesado esté el día, princesa: aquí siempre tienes un espacio para respirar y recordar lo increíble que eres.",
+    labelAnimos: "¿Qué necesitas hoy?",
+    botonOtra: "Dame otra frase ✨",
+    animos: [
+      {
+        id: "pesado",
+        boton: "🌧️ Tuve un día pesado",
+        etiqueta: "Para un día pesado",
+        frases: [
+          "Respira hondo, mi amor. No tienes que resolver toda la semana hoy; con que hayas llegado hasta aquí después de un día difícil ya hiciste muchísimo.",
+          "Los días malos no borran todo lo que avanzas, princesa. Descansa, suelta lo que no está en tus manos y mañana volvemos a intentarlo con calma.",
+          "Si hoy sientes que no diste el 100%, está bien. Dar el 30% cuando estás agotada sigue contando como valentía."
+        ],
+        pd: "Aquí estoy para escucharte siempre que quieras desahogarte."
+      },
+      {
+        id: "dudas",
+        boton: "🌪️ Dudo de mí misma",
+        etiqueta: "Cuando dudes de ti",
+        frases: [
+          "Ojalá pudieras verte un segundo como yo te veo, princesa: eres mucho más capaz, inteligente y fuerte de lo que tu mente te deja creer cuando estás cansada.",
+          "No subestimes todo lo que has superado antes, mi amor. Ya has salido de momentos que parecían imposibles y esta vez no va a ser la excepción.",
+          "Equivocarte o sentir miedo no te quita valor; significa que te estás atreviendo a intentar cosas grandes."
+        ],
+        pd: "Confío en ti incluso en los días en que a ti te cuesta hacerlo."
+      },
+      {
+        id: "respiro",
+        boton: "🌿 Necesito un respiro",
+        etiqueta: "Pausa necesaria",
+        frases: [
+          "Haz una pausa, toma agua, relaja los hombros y date permiso de no hacer nada un rato, mi amor. El mundo puede esperar unos minutos.",
+          "Descansar no es perder el tiempo, princesa; es recargar energía para seguir brillando sin apagarte en el intento.",
+          "No te exijas ser perfecta todo el tiempo. Hoy concéntrate solo en estar tranquila y cuidarte."
+        ],
+        pd: "Tómate tu tiempo, no hay prisa."
+      },
+      {
+        id: "valiosa",
+        boton: "✨ Recuérdame lo que valgo",
+        etiqueta: "Recordatorio importante",
+        frases: [
+          "Nunca olvides la clase de persona tan bonita que eres por dentro y por fuera, princesa. Tener tu amistad es de las mejores suertes que existen.",
+          "Tu forma de ser, tu risa y cómo te importan los demás hacen una diferencia enorme, mi amor, aunque a veces no lo notes.",
+          "Mereces cosas bonitas, gente que te valore de verdad y días llenos de calma. Nunca te conformes con menos."
+        ],
+        pd: "Pase lo que pase, siempre vas a contar conmigo."
+      }
+    ],
+    frasesExtra: [
+      "Aunque hoy todo parezca ir lento, estás construyendo cosas buenas paso a paso, princesa.",
+      "No cargues sola con todo, mi amor. Siempre puedes escribirme y contarme qué pasa.",
+      "Eres de las personas más auténticas y especiales que conozco; nunca cambies tu esencia por encajar.",
+      "Después de cada tormenta siempre vuelve a salir el sol, y tú tienes fuerza de sobra para ver el cielo despejado."
+    ],
+    pdExtra: "Un recordatorio rápido de que te aprecio muchísimo :3"
   },
   sub3: {
     badge: "Sub 3",
@@ -133,7 +188,9 @@ const state = {
   productos: [],
   respuestas: {},
   indice: 0,
-  pantalla: "hub" // "hub" | "inicio" | "tarjeta" | "final" | "sub2" | "sub3"
+  pantalla: "hub", // "hub" | "inicio" | "tarjeta" | "final" | "sub2" | "sub3"
+  sub2AnimoId: "pesado",
+  sub2FraseActual: ""
 };
 
 // ==========================================
@@ -217,8 +274,9 @@ function aplicarEscena(escena) {
   const izq = document.getElementById("personajeIzq");
   const der = document.getElementById("personajeDer");
 
+  document.body.classList.remove("modo-hub", "modo-sub1", "modo-sub2");
+
   if (escena === "sub1") {
-    document.body.classList.remove("modo-hub");
     document.body.classList.add("modo-sub1");
     if (izq) {
       izq.src = "./img/jinxsub1.png";
@@ -231,8 +289,7 @@ function aplicarEscena(escena) {
       der.dataset.textoRuta = "personajes.isha";
     }
   } else {
-    document.body.classList.remove("modo-sub1");
-    document.body.classList.add("modo-hub");
+    document.body.classList.add(escena === "sub2" ? "modo-sub2" : "modo-hub");
     if (izq) {
       izq.src = "./img/erenhub.png";
       izq.alt = "Eren";
@@ -455,7 +512,7 @@ function renderSegunHash(mantenerEstado = false) {
   if (hash === "#skincare") {
     renderBienvenida(mantenerEstado);
   } else if (hash === "#sub2") {
-    renderSubpaginaExtra("sub2");
+    renderSub2();
   } else if (hash === "#sub3") {
     renderSubpaginaExtra("sub3");
   } else {
@@ -539,7 +596,7 @@ function renderHub(mantenerEstado = false) {
           <span class="hub-btn-desc">${esc(t("hub.sub1Desc"))}</span>
         </button>
 
-        <button type="button" class="hub-btn" id="btnIrSub2">
+        <button type="button" class="hub-btn destacado" id="btnIrSub2">
           <div class="hub-btn-top">
             <span class="hub-btn-title">${esc(t("hub.sub2Titulo"))}</span>
             <span class="hub-btn-badge">${esc(t("hub.sub2Badge"))}</span>
@@ -563,6 +620,110 @@ function renderHub(mantenerEstado = false) {
   document.getElementById("btnIrSkinCare")?.addEventListener("click", () => navegarA("#skincare"));
   document.getElementById("btnIrSub2")?.addEventListener("click", () => navegarA("#sub2"));
   document.getElementById("btnIrSub3")?.addEventListener("click", () => navegarA("#sub3"));
+}
+
+function elegirFraseSinRepetir(lista) {
+  if (!Array.isArray(lista) || !lista.length) return "";
+  if (lista.length === 1) return lista[0];
+  const candidatas = lista.filter((f) => f !== state.sub2FraseActual);
+  const pool = candidatas.length ? candidatas : lista;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function renderSub2() {
+  state.pantalla = "sub2";
+  aplicarEscena("sub2");
+  document.body.classList.remove("final-iluminado");
+  actualizarProgreso();
+  setStatus("");
+
+  const animos = TEXTOS.sub2.animos || [];
+  const animoActivo = animos.find((a) => a.id === state.sub2AnimoId) || animos[0];
+  if (animoActivo) {
+    state.sub2AnimoId = animoActivo.id;
+    state.sub2FraseActual = elegirFraseSinRepetir(animoActivo.frases);
+  }
+
+  const card = document.getElementById("mainCard");
+  card.innerHTML = `
+    <div class="card-progress-track">
+      <div class="card-progress-fill" style="width:100%"></div>
+    </div>
+    <div class="card-anim">
+      ${botonVolverHomeHtml()}
+      <span class="card-badge">${esc(t("sub2.badge"))}</span>
+      <h2 class="card-title">${esc(t("sub2.titulo"))}</h2>
+      <p class="card-parrafo">${parrafoHtml(t("sub2.intro"))}</p>
+
+      <div class="sub2-mood-label">${esc(t("sub2.labelAnimos"))}</div>
+      <div class="sub2-mood-grid">
+        ${animos
+          .map(
+            (a) =>
+              `<button type="button" class="sub2-mood-btn${a.id === state.sub2AnimoId ? " active" : ""}" data-animo="${esc(a.id)}">${esc(a.boton)}</button>`
+          )
+          .join("")}
+      </div>
+
+      <div id="sub2QuoteContainer">
+        <div class="sub2-quote-box">
+          <div class="sub2-quote-mark">“</div>
+          <span class="sub2-quote-tag">${esc(animoActivo ? animoActivo.etiqueta : "")}</span>
+          <p class="sub2-quote-text">${parrafoHtml(state.sub2FraseActual)}</p>
+          <p class="sub2-quote-pd">${esc(animoActivo ? animoActivo.pd : "")}</p>
+        </div>
+      </div>
+
+      <button type="button" id="btnSub2Otra" class="sub2-random-btn">
+        ${esc(t("sub2.botonOtra"))}
+      </button>
+    </div>
+  `;
+
+  vincularBotonVolverHome();
+
+  const actualizarCajaFrase = (etiqueta, frase, pd) => {
+    state.sub2FraseActual = frase;
+    const cont = document.getElementById("sub2QuoteContainer");
+    if (!cont) return;
+    cont.innerHTML = `
+      <div class="sub2-quote-box">
+        <div class="sub2-quote-mark">“</div>
+        <span class="sub2-quote-tag">${esc(etiqueta)}</span>
+        <p class="sub2-quote-text">${parrafoHtml(frase)}</p>
+        <p class="sub2-quote-pd">${esc(pd)}</p>
+      </div>
+    `;
+  };
+
+  card.querySelectorAll(".sub2-mood-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.animo;
+      const elegido = animos.find((a) => a.id === id);
+      if (!elegido) return;
+      state.sub2AnimoId = id;
+      card.querySelectorAll(".sub2-mood-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      actualizarCajaFrase(elegido.etiqueta, elegirFraseSinRepetir(elegido.frases), elegido.pd);
+    });
+  });
+
+  document.getElementById("btnSub2Otra")?.addEventListener("click", () => {
+    const actual = animos.find((a) => a.id === state.sub2AnimoId);
+    const todas = [
+      ...(actual ? actual.frases.map((f) => ({ etiqueta: actual.etiqueta, frase: f, pd: actual.pd })) : []),
+      ...(TEXTOS.sub2.frasesExtra || []).map((f) => ({
+        etiqueta: t("sub2.badge"),
+        frase: f,
+        pd: t("sub2.pdExtra")
+      }))
+    ];
+    const filtradas = todas.filter((item) => item.frase !== state.sub2FraseActual);
+    const pool = filtradas.length ? filtradas : todas;
+    if (!pool.length) return;
+    const elegida = pool[Math.floor(Math.random() * pool.length)];
+    actualizarCajaFrase(elegida.etiqueta, elegida.frase, elegida.pd);
+  });
 }
 
 function renderSubpaginaExtra(clave) {
