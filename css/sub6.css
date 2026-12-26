@@ -1,0 +1,265 @@
+/* ==========================================
+   ESTILOS EXCLUSIVOS PARA SUB 6
+   "¿Por qué somos amigos?"
+   Ella: Azul océano | Yo: Verde | Resto: Rojo
+   ========================================== */
+
+body.modo-sub6 {
+  --bg-image: url("../img/backsub6.jpg");
+  --bg-top: rgba(20, 8, 12, 0.48);
+  --bg-bottom: rgba(18, 8, 12, 0.78);
+
+  /* Rojo (general) */
+  --sub6-red: #f87171;
+  --sub6-red-strong: #ef4444;
+  --sub6-red-grad: linear-gradient(135deg, #b91c1c 0%, #ef4444 55%, #fb7185 100%);
+  --sub6-red-soft: rgba(239, 68, 68, 0.16);
+  --sub6-red-border: rgba(239, 68, 68, 0.44);
+
+  /* Azul océano (lado de ella - TÚ) */
+  --sub6-ocean: #38bdf8;
+  --sub6-ocean-head: rgba(2, 132, 199, 0.28);
+  --sub6-ocean-cell: rgba(14, 165, 233, 0.11);
+  --sub6-ocean-hover: rgba(14, 165, 233, 0.2);
+
+  /* Verde (lado tuyo - YO) */
+  --sub6-green: #4ade80;
+  --sub6-green-head: rgba(22, 163, 74, 0.26);
+  --sub6-green-cell: rgba(34, 197, 94, 0.11);
+  --sub6-green-hover: rgba(34, 197, 94, 0.2);
+
+  /* Auras y cuadro de diálogo en rojo */
+  --char-dialog-border: rgba(239, 68, 68, 0.62);
+  --char-dialog-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(239, 68, 68, 0.55),
+    0 0 56px rgba(185, 28, 28, 0.32);
+  --char-aura:
+    drop-shadow(0 0 18px rgba(239, 68, 68, 0.78))
+    drop-shadow(0 0 36px rgba(185, 28, 28, 0.48));
+}
+
+/* Tamaño y posición de Pomni (izq) y Jax (der) */
+body.modo-sub6 .personaje-izq {
+  left: -8px;
+  bottom: -10px;
+  height: 70vh;
+  max-height: none;
+  max-width: none;
+}
+
+body.modo-sub6 .personaje-der {
+  right: -8px;
+  bottom: -10px;
+  height: 76vh;
+  max-height: none;
+  max-width: none;
+}
+
+/* Aura y cuadro de diálogo */
+body.modo-sub6 .texto-personaje-centro {
+  border: 1px solid var(--char-dialog-border);
+  box-shadow: var(--char-dialog-shadow);
+}
+
+body.modo-sub6 .personaje-lado:hover,
+body.modo-sub6 .personaje-lado:focus {
+  filter: var(--char-aura);
+}
+
+/* Todo lo demás en rojo: header, música, tarjeta y botones */
+body.modo-sub6 h1 {
+  border-color: var(--sub6-red-border);
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(239, 68, 68, 0.4);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(239, 68, 68, 0.2);
+}
+
+body.modo-sub6 #progresoText {
+  border-color: var(--sub6-red-border);
+}
+
+body.modo-sub6 .card,
+body.modo-sub6 .music-box {
+  border-color: var(--sub6-red-border);
+  box-shadow:
+    var(--shadow),
+    0 0 32px rgba(239, 68, 68, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.modo-sub6 .card-progress-fill {
+  background: var(--sub6-red-grad);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
+}
+
+body.modo-sub6 .card-badge,
+body.modo-sub6 .music-toggle {
+  background: var(--sub6-red-soft);
+  color: #fca5a5;
+  border-color: var(--sub6-red-border);
+}
+
+@media (hover: hover) {
+  body.modo-sub6 .music-toggle:hover {
+    background: rgba(239, 68, 68, 0.28);
+    color: #ffffff;
+    border-color: var(--sub6-red-strong);
+  }
+}
+
+body.modo-sub6 button.back-home-btn {
+  color: var(--sub6-red);
+  border-color: var(--sub6-red-border);
+}
+
+@media (hover: hover) {
+  body.modo-sub6 button.back-home-btn:hover {
+    background: var(--sub6-red-soft);
+    border-color: var(--sub6-red-strong);
+    color: #ffffff;
+  }
+}
+
+body.modo-sub6 button.secondary {
+  border-color: var(--sub6-red-border);
+}
+
+@media (hover: hover) {
+  body.modo-sub6 button.secondary:hover:not(:disabled) {
+    border-color: var(--sub6-red-strong);
+    background: var(--sub6-red-soft);
+    color: #ffffff;
+  }
+}
+
+/* ==========================================
+   TABLA COMPARATIVA TÚ | YO
+   ========================================== */
+.sub6-board {
+  margin: 18px 0 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(16, 14, 24, 0.94);
+  border: 1px solid var(--sub6-red-border);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(239, 68, 68, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Encabezados TÚ (azul océano) | YO (verde) */
+.sub6-cols-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--sub6-red-border);
+}
+
+.sub6-col-title {
+  padding: 12px 14px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sub6-col-title.tu {
+  color: var(--sub6-ocean);
+  background: var(--sub6-ocean-head);
+  border-right: 1px solid var(--sub6-red-border);
+}
+
+.sub6-col-title.yo {
+  color: var(--sub6-green);
+  background: var(--sub6-green-head);
+}
+
+/* Filas emparejadas */
+.sub6-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.sub6-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px dashed rgba(239, 68, 68, 0.24);
+}
+
+.sub6-row:last-child {
+  border-bottom: 0;
+}
+
+.sub6-cell {
+  padding: 13px 14px;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background 0.18s ease;
+}
+
+.sub6-cell.tu {
+  color: #e0f2fe;
+  background: var(--sub6-ocean-cell);
+  border-right: 1px solid var(--sub6-red-border);
+}
+
+.sub6-cell.yo {
+  color: #dcfce7;
+  background: var(--sub6-green-cell);
+}
+
+@media (hover: hover) {
+  .sub6-row:hover .sub6-cell.tu {
+    background: var(--sub6-ocean-hover);
+  }
+
+  .sub6-row:hover .sub6-cell.yo {
+    background: var(--sub6-green-hover);
+  }
+}
+
+/* Recuadro inferior de cierre en rojo */
+.sub6-footer-box {
+  padding: 18px 16px;
+  text-align: center;
+  border-top: 2px solid var(--sub6-red-border);
+  background: linear-gradient(
+    135deg,
+    rgba(185, 28, 28, 0.34) 0%,
+    rgba(239, 68, 68, 0.22) 55%,
+    rgba(153, 27, 27, 0.34) 100%
+  );
+}
+
+.sub6-footer-text {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.5;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+  .sub6-col-title {
+    padding: 10px 8px;
+    font-size: 0.9rem;
+  }
+
+  .sub6-cell {
+    padding: 11px 9px;
+    font-size: 0.84rem;
+  }
+
+  .sub6-footer-text {
+    font-size: 0.94rem;
+  }
+}

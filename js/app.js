@@ -35,7 +35,10 @@ const TEXTOS = {
     sub4Desc: "14 vales especiales que podrás canjear conmigo cuando quieras.",
     sub5Titulo: "🎂 Sorpresa de Cumpleaños",
     sub5Desc: "Un último detalle interactivo para celebrar tu día.",
-    sub5Badge: "¡Ábreme! 🎂"
+    sub5Badge: "¡Ábreme! 🎂",
+    sub6Titulo: "⚖️ ¿Por qué somos amigos?",
+    sub6Desc: "Tú vs Yo: nuestras diferencias y por qué aun así funcionamos.",
+    sub6Badge: "Tú y yo :3"
   },
   sub1: {
     headerPill: "Reto 5 vs 5 :3"
@@ -125,6 +128,57 @@ const TEXTOS = {
   sub5: {
     titulo: "Sorpresa de Cumpleaños"
   },
+  sub6: {
+    badge: "Tú vs Yo :3",
+    titulo: "¿Por qué somos amigos?",
+    intro: "A veces parecemos de mundos distintos, pero aquí está la prueba:",
+    colTu: "TÚ",
+    colYo: "YO",
+    filas: [
+      { tu: "Bajita", yo: "No tan alto" },
+      { tu: "Ordenada", yo: "Bago" },
+      { tu: "Linda", yo: "Normal" },
+      { tu: "Te gusta vestirte linda", yo: "Me pongo lo primero que encuentro" },
+      { tu: "Tienes hermano", yo: "No tengo hermano" },
+      { tu: "Te gusta tener hermano", yo: "No me gustaria tener hermano" },
+      { tu: "No entiendes matematicas", yo: "Me tiro matematicas" },
+      { tu: "Te preocupas por mantener todo en orden", yo: "Me vale 3 hectarias de vrg si se acaba el mundo" },
+      { tu: "Enojada te vez linda", yo: "Enojado puteo hasta a una inocente piedra" },
+      { tu: "Esperas una vida tranquila y normal", yo: "Espero una vida con drogas, putas, alcohol y drogas" },
+      { tu: "Te imoprta e interesa los actores de voz", yo: "Solo me fijo en los peinados" },
+      { tu: "Te gusta el bl", yo: "Amo el yuri" },
+      { tu: "No te gusta hacer alfas", yo: "No hago omegas" },
+      { tu: "No soportas matar persoanjes", yo: "Amo hacernos llorar innecesariamente" },
+      { tu: "Te gusta el chocolate", yo: "Odio el chocolate" },
+      { tu: "Te gusta el masato", yo: "No me gusta el masato" },
+      { tu: "Amas todas las temporadas de bnha", yo: "Solo me acuerdo de las peleas" },
+      { tu: "Mi liar", yo: "Mi patito" },
+      { tu: "Mi princesa", yo: "Mi bro" },
+      { tu: "Gey", yo: "Lesbiana" },
+      { tu: "Te preocupan los demas", yo: "Me preocupo por mi" },
+      { tu: "Trata a los demas como quieres que te traten", yo: "Trata a los demas como sabes que te trataran" },
+      { tu: "Ama dibujar", yo: "Odia cualquier metodo de expresion artistica donde se vea obligado a demostrar su nulo talento en la expresividad abstracta" },
+      { tu: "Que no hagan evaluacion", yo: "Que valga el 90% porciento" },
+      { tu: "Si todos hacen trampa yo sere la unica que no haga trampa", yo: "Si todos hacen trampa yo sere el primero en hacer trampa" },
+      { tu: "Porno en manwha", yo: "Porno en 4k" },
+      { tu: "Demuestra cuando se enoja", yo: "Se aleja cuando se enoja" },
+      { tu: "Vive su vida", yo: "Vive en la paja" },
+      { tu: "Se debe de hacer", yo: "Que paja" },
+      { tu: "Vi en instagram", yo: "Vi en tiktok" },
+      { tu: "Publica en sus redes", yo: "Ni redes tiene" },
+      { tu: "No me quiere", yo: "Te amo" },
+      { tu: "Te gusta la musica en ingles", yo: "Me gusta la musica en español" },
+      { tu: "sk", yo: "morat" },
+      { tu: "?!", yo: "!?" },
+      { tu: "(hoy", yo: "k-96" },
+      { tu: "Llega temprano al colegio", yo: "Llega tarde" },
+      { tu: "Llega tarde A TODO PUTO LUGAR ", yo: "no llega :3" },
+      { tu: "Youtube en TV", yo: "Youtube en mi cel" },
+      { tu: "Le dice todo a su mami", yo: "Primero se muere y luego le dice a sus papas" },
+      { tu: "Eres tu", yo: "Soy yo" },
+    ],
+    cierre: "Pero a pesar de nuestras diferencias, nos amamos. No tengo ni la mas minima idea de como, pero lo hacemos."
+  },
   musica: {
     subtitulo: ":3",
     ocultar: "ShuShu",
@@ -144,7 +198,9 @@ const TEXTOS = {
     taeju: "quiero que vivas porque crees que vivir no esta tan mal ... \n ... y yo estaré ahí para ocuparme de cualquier cosa que te cause problemas.",
     yun: "Me gusta mi vida porque tú estás en ella… porque sé que me amas más de lo que yo me amo, y así como me amas yo también te amo.",
     sally: " ",
-    larry: " "
+    larry: " ",
+    ponmi: " ",
+    jax: " "
   }
 };
 
@@ -223,7 +279,15 @@ function aplicarEscena(escena) {
   const izq = document.getElementById("personajeIzq");
   const der = document.getElementById("personajeDer");
 
-  document.body.classList.remove("modo-hub", "modo-sub1", "modo-sub2", "modo-sub3", "modo-sub4", "modo-sub5");
+  document.body.classList.remove(
+    "modo-hub",
+    "modo-sub1",
+    "modo-sub2",
+    "modo-sub3",
+    "modo-sub4",
+    "modo-sub5",
+    "modo-sub6"
+  );
 
   if (escena === "sub1") {
     document.body.classList.add("modo-sub1");
@@ -261,7 +325,7 @@ function aplicarEscena(escena) {
       der.alt = "Shinobu";
       der.dataset.textoRuta = "personajes.shinobu";
     }
-    } else if (escena === "sub4") {
+  } else if (escena === "sub4") {
     document.body.classList.add("modo-sub4");
     if (izq) {
       izq.src = "./img/sallysub4.png";
@@ -284,6 +348,18 @@ function aplicarEscena(escena) {
       der.src = "./img/yunsub5.png";
       der.alt = "Yun";
       der.dataset.textoRuta = "personajes.yun";
+    }
+  } else if (escena === "sub6") {
+    document.body.classList.add("modo-sub6");
+    if (izq) {
+      izq.src = "./img/ponmisub6.png";
+      izq.alt = "Pomni";
+      izq.dataset.textoRuta = "personajes.pomni";
+    }
+    if (der) {
+      der.src = "./img/jaxsub6.png";
+      der.alt = "Jax";
+      der.dataset.textoRuta = "personajes.jax";
     }
   } else {
     document.body.classList.add("modo-hub");
@@ -408,6 +484,8 @@ function renderSegunHash() {
     renderSub4();
   } else if (hash === "#sorpresa" || hash === "#sub5") {
     renderSub5();
+  } else if (hash === "#diferencias" || hash === "#sub6") {
+    renderSub6();
   } else {
     renderHub();
   }
@@ -458,6 +536,8 @@ function actualizarProgreso() {
     el.textContent = t("sub4.titulo");
   } else if (state.pantalla === "sub5") {
     el.textContent = t("sub5.titulo");
+  } else if (state.pantalla === "sub6") {
+    el.textContent = t("sub6.titulo");
   }
 }
 
@@ -513,6 +593,14 @@ function renderHub() {
           </div>
           <span class="hub-btn-desc">${esc(t("hub.sub4Desc"))}</span>
         </button>
+        
+        <button type="button" class="hub-btn destacado" id="btnIrSub6">
+          <div class="hub-btn-top">
+            <span class="hub-btn-title">${esc(t("hub.sub6Titulo"))}</span>
+            <span class="hub-btn-badge">${esc(t("hub.sub6Badge"))}</span>
+          </div>
+          <span class="hub-btn-desc">${esc(t("hub.sub6Desc"))}</span>
+        </button>
 
         <button type="button" class="hub-btn destacado" id="btnIrSub5">
           <div class="hub-btn-top">
@@ -530,6 +618,7 @@ function renderHub() {
   document.getElementById("btnIrSub3")?.addEventListener("click", () => navegarA("#100-razones"));
   document.getElementById("btnIrSub4")?.addEventListener("click", () => navegarA("#cuponera"));
   document.getElementById("btnIrSub5")?.addEventListener("click", () => navegarA("#sorpresa"));
+  document.getElementById("btnIrSub6")?.addEventListener("click", () => navegarA("#diferencias"));
 }
 
 function renderSub1() {
@@ -566,6 +655,59 @@ function renderSub5() {
   if (window.Sub5) {
     window.Sub5.render(crearContextoModulo());
   }
+  
+}
+function renderSub6() {
+  state.pantalla = "sub6";
+  aplicarEscena("sub6"); // Conserva la temática del Hub (Eren y Armin)
+  document.body.classList.remove("final-iluminado");
+  actualizarProgreso();
+  setStatus("");
+
+  const filas = TEXTOS.sub6.filas || [];
+  const filasHtml = filas
+    .map(
+      (f) => `
+        <div class="sub6-row">
+          <div class="sub6-cell tu">${parrafoHtml(f.tu)}</div>
+          <div class="sub6-cell yo">${parrafoHtml(f.yo)}</div>
+        </div>
+      `
+    )
+    .join("");
+
+  const card = document.getElementById("mainCard");
+  card.innerHTML = `
+    <div class="card-progress-track">
+      <div class="card-progress-fill" style="width:100%"></div>
+    </div>
+    <div class="card-anim">
+      ${botonVolverHomeHtml()}
+      <span class="card-badge">${esc(t("sub6.badge"))}</span>
+      <h2 class="card-title">${esc(t("sub6.titulo"))}</h2>
+      <p class="card-parrafo">${parrafoHtml(t("sub6.intro"))}</p>
+
+      <div class="sub6-board">
+        <div class="sub6-cols-head">
+          <div class="sub6-col-title tu">${esc(t("sub6.colTu"))}</div>
+          <div class="sub6-col-title yo">${esc(t("sub6.colYo"))}</div>
+        </div>
+        <div class="sub6-rows">
+          ${filasHtml}
+        </div>
+        <div class="sub6-footer-box">
+          <p class="sub6-footer-text">${parrafoHtml(t("sub6.cierre"))}</p>
+        </div>
+      </div>
+
+      <button type="button" id="btnSub6Home" class="secondary" style="width:100%;margin-top:10px;">
+        ${esc(t("hub.volver"))}
+      </button>
+    </div>
+  `;
+
+  vincularBotonVolverHome();
+  document.getElementById("btnSub6Home")?.addEventListener("click", () => navegarA("#home"));
 }
 
 function elegirFraseSinRepetir(lista) {
