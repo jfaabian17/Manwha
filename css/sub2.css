@@ -20,17 +20,17 @@ body.modo-sub2 {
 body.modo-sub2 .personaje-izq {
   left: -8px;
   bottom: -10px;
-  height: 68vh;
+  height: 100vh;
   max-height: none;
-  max-width: 38vw;
+  max-width: 100vw;
 }
 
 body.modo-sub2 .personaje-der {
   right: -8px;
   bottom: -10px;
-  height: 70vh;
+  height: 100vh;
   max-height: none;
-  max-width: 38vw;
+  max-width: 100vw;
 }
 
 /* Adaptación de acentos principales cuando está activa Sub 2 */
