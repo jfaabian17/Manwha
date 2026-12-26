@@ -142,7 +142,7 @@ const TEXTOS = {
     tanjiro: "Deseo de corazón que tu camino esté lleno de días felices.",
     shinobu: "La luna es hermosa, ¿no crees?",
     taeju: "quiero que vivas porque crees que vivir no esta tan mal ... \n ... y yo estaré ahí para ocuparme de cualquier cosa que te cause problemas.",
-    yun: "Me gusta mi vida porque tú estás en ella… porque sé que me amas más de lo que yo me amo, y así como me amas yo también te amo."
+    yun: "Me gusta mi vida porque tú estás en ella… porque sé que me amas más de lo que yo me amo, y así como me amas yo también te amo.",
     sally: " ",
     larry: " "
   }
