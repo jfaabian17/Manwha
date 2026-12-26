@@ -1,15 +1,95 @@
 /* ==========================================
    ESTILOS EXCLUSIVOS PARA SUB 4
-   Cuponera de Cumpleaños (Supabase)
+   Cuponera de Cumpleaños (Sally Face)
    ========================================== */
 
 :root {
-  --sub4-accent: #34d399;
-  --sub4-gold: #fcd34d;
-  --sub4-sky: #38bdf8;
-  --sub4-grad: linear-gradient(135deg, #10b981 0%, #38bdf8 55%, #fcd34d 100%);
-  --sub4-soft: rgba(52, 211, 153, 0.14);
-  --sub4-border: rgba(52, 211, 153, 0.34);
+  --sub4-accent: #38bdf8;
+  --sub4-gold: #fb7185;
+  --sub4-sky: #818cf8;
+  --sub4-grad: linear-gradient(135deg, #0ea5e9 0%, #6366f1 52%, #e11d48 100%);
+  --sub4-soft: rgba(56, 189, 248, 0.16);
+  --sub4-border: rgba(56, 189, 248, 0.38);
+}
+
+body.modo-sub4 {
+  --bg-image: url("../img/backsub4.jpg");
+  --bg-top: rgba(10, 13, 24, 0.46);
+  --bg-bottom: rgba(12, 10, 22, 0.76);
+  --char-dialog-border: rgba(56, 189, 248, 0.6);
+  --char-dialog-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.7),
+    0 0 28px rgba(14, 165, 233, 0.55),
+    0 0 56px rgba(225, 29, 72, 0.28);
+  --char-aura:
+    drop-shadow(0 0 18px rgba(56, 189, 248, 0.75))
+    drop-shadow(0 0 36px rgba(225, 29, 72, 0.42));
+}
+
+/* Tamaño y posición de Sally (izq) y Larry (der) */
+body.modo-sub4 .personaje-izq {
+  left: -8px;
+  bottom: -10px;
+  height: 70vh;
+  max-height: none;
+  max-width: 38vw;
+}
+
+body.modo-sub4 .personaje-der {
+  right: -8px;
+  bottom: -10px;
+  height: 74vh;
+  max-height: none;
+  max-width: 38vw;
+}
+
+/* Aura y cuadro de diálogo de Sub 4 */
+body.modo-sub4 .texto-personaje-centro {
+  border: 1px solid var(--char-dialog-border);
+  box-shadow: var(--char-dialog-shadow);
+}
+
+body.modo-sub4 .personaje-lado:hover,
+body.modo-sub4 .personaje-lado:focus {
+  filter: var(--char-aura);
+}
+
+/* Adaptación de tarjeta, header y botones en Sub 4 */
+body.modo-sub4 .card,
+body.modo-sub4 .music-box {
+  border-color: var(--sub4-border);
+  box-shadow:
+    var(--shadow),
+    0 0 30px rgba(14, 165, 233, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.modo-sub4 .card-progress-fill {
+  background: var(--sub4-grad);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+}
+
+body.modo-sub4 .card-badge {
+  background: var(--sub4-soft);
+  color: #7dd3fc;
+  border-color: var(--sub4-border);
+}
+
+body.modo-sub4 #progresoText {
+  border-color: rgba(244, 63, 94, 0.42);
+}
+
+body.modo-sub4 button.back-home-btn {
+  color: var(--sub4-accent);
+  border-color: var(--sub4-border);
+}
+
+@media (hover: hover) {
+  body.modo-sub4 button.back-home-btn:hover {
+    background: var(--sub4-soft);
+    border-color: var(--sub4-accent);
+    color: #ffffff;
+  }
 }
 
 /* Resumen superior */
@@ -40,7 +120,7 @@
 }
 
 .sub4-stat-num.green {
-  color: #6ee7b7;
+  color: #7dd3fc;
 }
 
 .sub4-stat-label {
@@ -80,7 +160,7 @@ button.sub4-filter-btn {
 button.sub4-filter-btn.active {
   background: var(--sub4-soft);
   border-color: var(--sub4-accent);
-  color: #6ee7b7;
+  color: #7dd3fc;
 }
 
 button.sub4-refresh-btn {
@@ -153,8 +233,8 @@ button.sub4-refresh-btn {
   display: grid;
   place-items: center;
   font-size: 1.25rem;
-  background: rgba(52, 211, 153, 0.14);
-  border: 1px solid rgba(52, 211, 153, 0.3);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
 }
 
 .sub4-ticket.agotado .sub4-icon {
@@ -182,9 +262,9 @@ button.sub4-refresh-btn {
   font-weight: 800;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(251, 191, 36, 0.16);
-  color: #fde68a;
-  border: 1px solid rgba(251, 191, 36, 0.38);
+  background: rgba(244, 63, 94, 0.16);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.38);
   white-space: nowrap;
 }
 
@@ -208,7 +288,7 @@ button.sub4-refresh-btn {
 .sub4-nota {
   margin: 0 0 10px;
   font-size: 0.81rem;
-  color: #fcd34d;
+  color: #fda4af;
   font-style: italic;
 }
 
@@ -225,11 +305,11 @@ button.sub4-redeem-btn {
   border-radius: 12px;
   border: 0;
   background: var(--sub4-grad);
-  color: #0f172a;
+  color: #ffffff;
   font-size: 0.88rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.24);
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.28);
 }
 
 button.sub4-redeem-btn:disabled {
@@ -270,7 +350,7 @@ button.sub4-redeem-btn:disabled {
 .sub4-input:focus {
   outline: none;
   border-color: var(--sub4-accent);
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
 }
 
 .sub4-confirm-row {
@@ -279,7 +359,7 @@ button.sub4-redeem-btn:disabled {
   gap: 8px;
 }
 
-/* Historial de canjes */
+/* Historial de canjes y botón de WhatsApp */
 .sub4-history {
   margin-top: 10px;
   display: flex;
@@ -288,6 +368,11 @@ button.sub4-redeem-btn:disabled {
 }
 
 .sub4-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   font-size: 0.78rem;
   color: #94a3b8;
   background: rgba(10, 15, 28, 0.6);
@@ -298,7 +383,29 @@ button.sub4-redeem-btn:disabled {
 }
 
 .sub4-history-item strong {
-  color: #6ee7b7;
+  color: #7dd3fc;
+}
+
+a.sub4-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(37, 211, 102, 0.16);
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  color: #4ade80;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  a.sub4-wa-btn:hover {
+    background: rgba(37, 211, 102, 0.28);
+    color: #ffffff;
+  }
 }
 
 .sub4-empty {
@@ -395,35 +502,4 @@ button.sub4-danger-btn.solid {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px dashed rgba(251, 113, 133, 0.34);
-}
-
-/* Botón de WhatsApp en historial de canjes */
-.sub4-history-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-a.sub4-wa-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(37, 211, 102, 0.16);
-  border: 1px solid rgba(37, 211, 102, 0.45);
-  color: #4ade80;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-@media (hover: hover) {
-  a.sub4-wa-btn:hover {
-    background: rgba(37, 211, 102, 0.28);
-    color: #ffffff;
-  }
 }

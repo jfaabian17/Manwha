@@ -143,6 +143,8 @@ const TEXTOS = {
     shinobu: "La luna es hermosa, ¿no crees?",
     taeju: "quiero que vivas porque crees que vivir no esta tan mal ... \n ... y yo estaré ahí para ocuparme de cualquier cosa que te cause problemas.",
     yun: "Me gusta mi vida porque tú estás en ella… porque sé que me amas más de lo que yo me amo, y así como me amas yo también te amo."
+    sally: " ",
+    larry: " "
   }
 };
 
@@ -258,6 +260,18 @@ function aplicarEscena(escena) {
       der.src = "./img/shinobusub3.png";
       der.alt = "Shinobu";
       der.dataset.textoRuta = "personajes.shinobu";
+    }
+    } else if (escena === "sub4") {
+    document.body.classList.add("modo-sub4");
+    if (izq) {
+      izq.src = "./img/sallysub4.png";
+      izq.alt = "Sally";
+      izq.dataset.textoRuta = "personajes.sally";
+    }
+    if (der) {
+      der.src = "./img/larrysub4.png";
+      der.alt = "Larry";
+      der.dataset.textoRuta = "personajes.larry";
     }
   } else if (escena === "sub5") {
     document.body.classList.add("modo-sub5");
@@ -532,7 +546,7 @@ function renderSub1() {
 
 function renderSub4() {
   state.pantalla = "sub4";
-  aplicarEscena("hub"); // Usa la estética del Hub hasta que elijas anime para Sub 4
+  aplicarEscena("sub4"); // Usa la estética del Hub hasta que elijas anime para Sub 4
   document.body.classList.remove("final-iluminado");
   actualizarProgreso();
   setStatus("");
