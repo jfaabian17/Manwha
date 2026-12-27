@@ -495,7 +495,9 @@ function renderSegunHash() {
     hash = decodeURIComponent(hash);
   } catch {}
 
-  if (hash === "#preguntas" || hash === "#sub1" || hash === "#skincare") {
+  if (hash === "#home/#eastereggs" || hash === "#home/#eastereggs/" || hash === "#eastereggs") {
+    renderEasterEggs();
+  } else if (hash === "#preguntas" || hash === "#sub1" || hash === "#skincare") {
     renderSub1();
   } else if (hash === "#frases-para-ti" || hash === "#frases para ti") {
     renderSub2();
@@ -563,6 +565,8 @@ function actualizarProgreso() {
     el.textContent = t("sub6.titulo");
   } else if (state.pantalla === "sub7") {
     el.textContent = t("sub7.titulo");
+  } else if (state.pantalla === "eastereggs") {
+    el.textContent = window.Secretos ? window.Secretos.textoProgreso() : "Easter Eggs";
   }
 }
 
@@ -752,6 +756,17 @@ function renderSub7() {
 
   if (window.Sub7) {
     window.Sub7.render(crearContextoModulo());
+  }
+}
+function renderEasterEggs() {
+  state.pantalla = "eastereggs";
+  aplicarEscena("hub");
+  document.body.classList.remove("final-iluminado");
+  actualizarProgreso();
+  setStatus("");
+
+  if (window.Secretos) {
+    window.Secretos.renderPantalla(crearContextoModulo());
   }
 }
 

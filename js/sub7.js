@@ -357,7 +357,7 @@
     `;
   }
 
-  function vincularPixelArt(card, ctx) {
+function vincularPixelArt(card, ctx) {
     const canvas = document.getElementById("sub7PixelCanvas");
     if (!canvas) return;
 
@@ -405,7 +405,10 @@
         }
       }
 
-      if (cambio) dibujarCanvasPixel(canvas);
+      if (cambio) {
+        dibujarCanvasPixel(canvas);
+        window.Secretos?.revisarPixelArt(s7.pixelSize, s7.pixeles);
+      }
     };
 
     canvas.addEventListener("pointerdown", (e) => {
@@ -517,7 +520,6 @@
       );
     });
   }
-
   // ==========================================
   // 3. RASPA Y GANA (10 imágenes 1x1 secuenciales)
   // ==========================================

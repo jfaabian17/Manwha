@@ -19,7 +19,8 @@
 
   const s5 = {
     velas: Array(TOTAL_VELAS).fill(true), // true = encendida, false = apagada
-    desbloqueado: false
+    desbloqueado: false,
+    ordenApagado: []
   };
 
   let confettiAnimId = null;
@@ -236,6 +237,7 @@
       document.getElementById("btnSub5Replay")?.addEventListener("click", () => {
         s5.velas = Array(TOTAL_VELAS).fill(true);
         s5.desbloqueado = false;
+        s5.ordenApagado = [];
         detenerConfeti();
         render(ctx);
       });
@@ -249,6 +251,7 @@
         if (!s5.velas[idx]) return;
 
         s5.velas[idx] = false;
+        s5.ordenApagado.push(idx);
         btn.classList.add("apagada");
         btn.setAttribute("aria-label", `Velita ${idx + 1}, apagada`);
 
@@ -263,6 +266,7 @@
         }
 
         if (faltan === 0 && !s5.desbloqueado) {
+          window.Secretos?.revisarVelas(s5.ordenApagado);
           s5.desbloqueado = true;
           document.getElementById("sub5Stage")?.classList.add("celebrando");
           const slot = document.getElementById("sub5SurpriseSlot");
