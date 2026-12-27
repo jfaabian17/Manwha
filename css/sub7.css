@@ -1,0 +1,583 @@
+/* ==========================================
+   TEMÁTICA SUB 7: BNHA (DEKU & KACCHAN)
+   Verde Deku + Naranja explosivo Kacchan
+   ========================================== */
+body.modo-sub7 {
+  --bg-image: url("../img/backsub7.jpg");
+  --bg-top: rgba(10, 18, 22, 0.48);
+  --bg-bottom: rgba(12, 14, 22, 0.78);
+
+  --sub7-green: #34d399;
+  --sub7-orange: #fb923c;
+  --sub7-grad: linear-gradient(135deg, #10b981 0%, #34d399 48%, #f97316 100%);
+  --sub7-border: rgba(52, 211, 153, 0.42);
+  --sub7-orange-border: rgba(249, 115, 22, 0.48);
+
+  --char-dialog-border: rgba(251, 146, 60, 0.6);
+  --char-dialog-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(16, 185, 129, 0.48),
+    0 0 54px rgba(249, 115, 22, 0.34);
+  --char-aura:
+    drop-shadow(0 0 18px rgba(52, 211, 153, 0.75))
+    drop-shadow(0 0 34px rgba(249, 115, 22, 0.48));
+}
+
+/* Posición y tamaño de Deku (izq) y Kacchan (der) */
+body.modo-sub7 .personaje-izq {
+  left: -8px;
+  bottom: -10px;
+  height: 74vh;
+  max-height: none;
+  max-width: none;
+}
+
+body.modo-sub7 .personaje-der {
+  right: -8px;
+  bottom: -10px;
+  height: 74vh;
+  max-height: none;
+  max-width: none;
+}
+
+/* Aura individual: verde para Deku, naranja explosivo para Kacchan */
+body.modo-sub7 .personaje-izq:hover,
+body.modo-sub7 .personaje-izq:focus {
+  filter:
+    drop-shadow(0 0 18px rgba(52, 211, 153, 0.85))
+    drop-shadow(0 0 38px rgba(16, 185, 129, 0.55));
+}
+
+body.modo-sub7 .personaje-der:hover,
+body.modo-sub7 .personaje-der:focus {
+  filter:
+    drop-shadow(0 0 18px rgba(251, 146, 60, 0.88))
+    drop-shadow(0 0 38px rgba(239, 68, 68, 0.52));
+}
+
+body.modo-sub7 .texto-personaje-centro {
+  border: 1px solid var(--char-dialog-border);
+  box-shadow: var(--char-dialog-shadow);
+}
+
+/* Header, tarjeta, barra y botones con paleta BNHA */
+body.modo-sub7 h1 {
+  border-color: var(--sub7-border);
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(52, 211, 153, 0.38);
+}
+
+body.modo-sub7 #progresoText {
+  border-color: var(--sub7-orange-border);
+}
+
+body.modo-sub7 .card,
+body.modo-sub7 .music-box {
+  border-color: var(--sub7-border);
+  box-shadow:
+    var(--shadow),
+    0 0 32px rgba(16, 185, 129, 0.14),
+    0 0 42px rgba(249, 115, 22, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.modo-sub7 .card-progress-fill {
+  background: var(--sub7-grad);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.55);
+}
+
+body.modo-sub7 .card-badge {
+  background: rgba(249, 115, 22, 0.16);
+  color: #fdba74;
+  border-color: var(--sub7-orange-border);
+}
+
+body.modo-sub7 button.back-home-btn {
+  color: var(--sub7-orange);
+  border-color: var(--sub7-orange-border);
+}
+
+@media (hover: hover) {
+  body.modo-sub7 button.back-home-btn:hover {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: var(--sub7-orange);
+    color: #ffffff;
+  }
+}
+
+/* ==========================================
+   ESTILOS EXCLUSIVOS PARA SUB 7
+   Sala de Juegos (Ahorcado, Pixel Art, Raspa y Gana, Burbujas)
+   ========================================== */
+
+.sub7-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 16px 0 18px;
+}
+
+.sub7-tab-btn {
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
+}
+
+@media (hover: hover) {
+  .sub7-tab-btn:hover {
+    border-color: #34d399;
+    color: #ffffff;
+  }
+}
+
+.sub7-tab-btn.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(56, 189, 248, 0.24) 100%);
+  border-color: #34d399;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.22);
+}
+
+.sub7-panel {
+  background: rgba(14, 20, 34, 0.86);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 18px;
+  padding: 18px 16px;
+  margin-bottom: 14px;
+}
+
+.sub7-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sub7-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.sub7-pill.gold {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.sub7-mini-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================
+   JUEGO 1: AHORCADO
+   ========================================== */
+.sub7-hangman-svg {
+  display: block;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 12px;
+}
+
+.sub7-hangman-svg .poste {
+  stroke: #64748b;
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.sub7-hangman-svg .parte {
+  stroke: #f8fafc;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.sub7-hangman-svg .parte.visible {
+  opacity: 1;
+}
+
+.sub7-hint-box {
+  text-align: center;
+  font-size: 0.84rem;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.sub7-word-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px 0 16px;
+}
+
+.sub7-letter-slot {
+  min-width: 28px;
+  height: 36px;
+  border-bottom: 3px solid #34d399;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.sub7-letter-space {
+  width: 16px;
+}
+
+.sub7-msg-banner {
+  text-align: center;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.sub7-msg-banner.win {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid #34d399;
+  color: #6ee7b7;
+}
+
+.sub7-msg-banner.lose {
+  background: rgba(244, 63, 94, 0.2);
+  border: 1px solid #fb7185;
+  color: #fda4af;
+}
+
+.sub7-keyboard {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sub7-key {
+  padding: 9px 0;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sub7-key.ok {
+  background: rgba(16, 185, 129, 0.28);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+.sub7-key.bad {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(251, 113, 133, 0.45);
+  color: #fda4af;
+  opacity: 0.55;
+}
+
+/* ==========================================
+   JUEGO 2: PIXEL ART
+   ========================================== */
+.sub7-size-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sub7-size-btn {
+  padding: 7px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sub7-size-btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.sub7-palette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sub7-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+}
+
+.sub7-swatch.active {
+  transform: scale(1.18);
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+}
+
+.sub7-color-input {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.sub7-pixel-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sub7-tool-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sub7-tool-btn.active {
+  background: rgba(52, 211, 153, 0.22);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+.sub7-pixel-canvas {
+  display: block;
+  width: 100%;
+  max-width: 384px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 14px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 2px solid rgba(52, 211, 153, 0.45);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  image-rendering: pixelated;
+}
+
+.sub7-pixel-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sub7-wa-btn {
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(37, 211, 102, 0.6);
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sub7-wa-btn:hover {
+    filter: brightness(1.08);
+  }
+}
+
+@media (max-width: 600px) {
+  .sub7-pixel-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   JUEGO 3: RASPA Y GANA (10 imágenes 1x1)
+   ========================================== */
+.sub7-scratch-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sub7-scratch-box {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 2px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sub7-scratch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sub7-scratch-fallback {
+  padding: 18px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.sub7-scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  background: #94a3b8;
+  transition: opacity 0.35s ease;
+}
+
+.sub7-scratch-canvas.listo {
+  background: transparent;
+}
+
+.sub7-scratch-canvas.revelada {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sub7-scratch-status {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #fde68a;
+  text-align: center;
+  min-height: 1.3em;
+}
+
+/* ==========================================
+   JUEGO 4: PAPEL BURBUJA
+   ========================================== */
+.sub7-bubble-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  max-width: 390px;
+  margin: 10px auto 14px;
+}
+
+.sub7-bubble {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(56, 189, 248, 0.36) 36%,
+    rgba(16, 185, 129, 0.24) 75%,
+    rgba(15, 23, 42, 0.5) 100%
+  );
+  box-shadow:
+    inset -4px -5px 10px rgba(0, 0, 0, 0.32),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sub7-bubble:active:not(.popped) {
+  transform: scale(0.84);
+}
+
+.sub7-bubble.popped {
+  background: radial-gradient(circle, rgba(30, 41, 59, 0.55) 0%, rgba(15, 23, 42, 0.85) 100%);
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+  transform: scale(0.88);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sub7-bubble-msg {
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #fde68a;
+  min-height: 1.4em;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .sub7-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sub7-keyboard {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .sub7-scratch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sub7-bubble-grid {
+    gap: 8px;
+  }
+}

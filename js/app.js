@@ -38,7 +38,10 @@ const TEXTOS = {
     sub5Badge: "¡Ábreme! 🎂",
     sub6Titulo: "⚖️ ¿Por qué somos amigos?",
     sub6Desc: "Tú vs Yo: nuestras diferencias y por qué aun así funcionamos.",
-    sub6Badge: "Tú y yo :3"
+    sub6Badge: "Tú y yo :3",
+    sub7Titulo: "🕹️ Sala de Juegos",
+    sub7Desc: "Ahorcado, Pixel Art, Raspa y Gana y Papel Burbuja.",
+    sub7Badge: "4 juegos"
   },
   sub1: {
     headerPill: "Reto 5 vs 5 :3"
@@ -179,6 +182,9 @@ const TEXTOS = {
     ],
     cierre: "Pero a pesar de nuestras diferencias, nos amamos. No tengo ni la mas minima idea de como, pero lo hacemos."
   },
+  sub7: {
+    titulo: "Sala de Juegos"
+  },
   musica: {
     subtitulo: ":3",
     ocultar: "ShuShu",
@@ -187,20 +193,22 @@ const TEXTOS = {
     spotifyUrl: CONFIG.spotifyUrlFallback
   },
   personajes: {
-    eren: "No importa qué tan cruel sea este mundo, siempre habrá algo hermoso por lo que vale la pena seguir.",
-    armin: "Mientras sigamos vivos, siempre hay esperanza.",
-    jinx: "A veces, las cosas más ruidosas son las que más se sienten.",
+    eren: "Te envolveré en esa bufanda tantas veces como quieras. Ahora y siempre, tantas veces como quieras.",
+    armin: "En ese instante pensé… que tal vez había nacido para momentos como ese.",
+    jinx: "Siempre estoy contigo, incluso cuando estamos en mundos distintos.",
     isha: ":3",
-    meliodas: "Pase lo que pase, siempre estaré ahí para ti.",
-    ban: "Incluso los que parecen despreocupados guardan lo mejor para los suyos.",
-    tanjiro: "Deseo de corazón que tu camino esté lleno de días felices.",
+    meliodas: "Incluso si llegaras a morir, yo cumpliría la promesa que te hice.",
+    ban: "Algún día, definitivamente te haré mía.",
+    tanjiro: "¡Salió cara! Escucha la voz de tu corazón… porque el corazón puede volverse tan fuerte como tú quieras.",
     shinobu: "La luna es hermosa, ¿no crees?",
-    taeju: "quiero que vivas porque crees que vivir no esta tan mal ... \n ... y yo estaré ahí para ocuparme de cualquier cosa que te cause problemas.",
+    taeju: "Quiero que vivas porque crees que vivir no está tan mal...\n...y yo estaré ahí para ocuparme de cualquier cosa que te cause problemas.",
     yun: "Me gusta mi vida porque tú estás en ella… porque sé que me amas más de lo que yo me amo, y así como me amas yo también te amo.",
-    sally: " ",
-    larry: " ",
-    ponmi: " ",
-    jax: " "
+    sally: "No es una máscara, es una prótesis.",
+    larry: "¡Qué máscara tan genial! Creo que nos vamos a llevar bien.",
+    pomni: "Bueno… es posible.",
+    jax: "Tengo llaves de todos lados, y has estado dejando muchas cosas sin llave.",
+    deku: "Me gusta 'Deku'… porque tú me hiciste sentir que suena a '¡tú puedes!'",
+    kacchan: "¡Voy a conseguir una victoria indiscutible!"
   }
 };
 
@@ -286,7 +294,8 @@ function aplicarEscena(escena) {
     "modo-sub3",
     "modo-sub4",
     "modo-sub5",
-    "modo-sub6"
+    "modo-sub6",
+    "modo-sub7"
   );
 
   if (escena === "sub1") {
@@ -360,6 +369,18 @@ function aplicarEscena(escena) {
       der.src = "./img/jaxsub6.png";
       der.alt = "Jax";
       der.dataset.textoRuta = "personajes.jax";
+    }
+    } else if (escena === "sub7") {
+    document.body.classList.add("modo-sub7");
+    if (izq) {
+      izq.src = "./img/dekusub7.png";
+      izq.alt = "Deku";
+      izq.dataset.textoRuta = "personajes.deku";
+    }
+    if (der) {
+      der.src = "./img/kacchansub7.png";
+      der.alt = "Kacchan";
+      der.dataset.textoRuta = "personajes.kacchan";
     }
   } else {
     document.body.classList.add("modo-hub");
@@ -486,6 +507,8 @@ function renderSegunHash() {
     renderSub5();
   } else if (hash === "#diferencias" || hash === "#sub6") {
     renderSub6();
+  } else if (hash === "#juegos" || hash === "#sub7") {
+    renderSub7();
   } else {
     renderHub();
   }
@@ -538,6 +561,8 @@ function actualizarProgreso() {
     el.textContent = t("sub5.titulo");
   } else if (state.pantalla === "sub6") {
     el.textContent = t("sub6.titulo");
+  } else if (state.pantalla === "sub7") {
+    el.textContent = t("sub7.titulo");
   }
 }
 
@@ -593,13 +618,21 @@ function renderHub() {
           </div>
           <span class="hub-btn-desc">${esc(t("hub.sub4Desc"))}</span>
         </button>
-        
+
         <button type="button" class="hub-btn destacado" id="btnIrSub6">
           <div class="hub-btn-top">
             <span class="hub-btn-title">${esc(t("hub.sub6Titulo"))}</span>
             <span class="hub-btn-badge">${esc(t("hub.sub6Badge"))}</span>
           </div>
           <span class="hub-btn-desc">${esc(t("hub.sub6Desc"))}</span>
+        </button>
+
+        <button type="button" class="hub-btn destacado" id="btnIrSub7">
+          <div class="hub-btn-top">
+            <span class="hub-btn-title">${esc(t("hub.sub7Titulo"))}</span>
+            <span class="hub-btn-badge cyan">${esc(t("hub.sub7Badge"))}</span>
+          </div>
+          <span class="hub-btn-desc">${esc(t("hub.sub7Desc"))}</span>
         </button>
 
         <button type="button" class="hub-btn destacado" id="btnIrSub5">
@@ -619,8 +652,8 @@ function renderHub() {
   document.getElementById("btnIrSub4")?.addEventListener("click", () => navegarA("#cuponera"));
   document.getElementById("btnIrSub5")?.addEventListener("click", () => navegarA("#sorpresa"));
   document.getElementById("btnIrSub6")?.addEventListener("click", () => navegarA("#diferencias"));
+  document.getElementById("btnIrSub7")?.addEventListener("click", () => navegarA("#juegos"));
 }
-
 function renderSub1() {
   state.pantalla = "sub1";
   aplicarEscena("sub1");
@@ -708,6 +741,18 @@ function renderSub6() {
 
   vincularBotonVolverHome();
   document.getElementById("btnSub6Home")?.addEventListener("click", () => navegarA("#home"));
+}
+
+function renderSub7() {
+  state.pantalla = "sub7";
+  aplicarEscena("sub7");
+  document.body.classList.remove("final-iluminado");
+  actualizarProgreso();
+  setStatus("");
+
+  if (window.Sub7) {
+    window.Sub7.render(crearContextoModulo());
+  }
 }
 
 function elegirFraseSinRepetir(lista) {
