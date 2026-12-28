@@ -208,7 +208,9 @@ const TEXTOS = {
     pomni: "Bueno… es posible.",
     jax: "Tengo llaves de todos lados, y has estado dejando muchas cosas sin llave.",
     deku: "Me gusta 'Deku'… porque tú me hiciste sentir que suena a '¡tú puedes!'",
-    kacchan: "¡Voy a conseguir una victoria indiscutible!"
+    kacchan: "¡Voy a conseguir una victoria indiscutible!",
+    secreto1: "No importa cuántas veces vuelva a elegir, siempre correría hacia ti.",
+    secreto2: "Contigo por fin sé lo que se siente tener un lugar al cual volver."
   }
 };
 
@@ -295,7 +297,8 @@ function aplicarEscena(escena) {
     "modo-sub4",
     "modo-sub5",
     "modo-sub6",
-    "modo-sub7"
+    "modo-sub7",
+    "modo-secreto"
   );
 
   if (escena === "sub1") {
@@ -381,6 +384,18 @@ function aplicarEscena(escena) {
       der.src = "./img/kacchansub7.png";
       der.alt = "Kacchan";
       der.dataset.textoRuta = "personajes.kacchan";
+    }
+  } else if (escena === "secreto") {
+    document.body.classList.add("modo-secreto");
+    if (izq) {
+      izq.src = "./img/secreto2.png";
+      izq.alt = "Secreto 2";
+      izq.dataset.textoRuta = "personajes.secreto2";
+    }
+    if (der) {
+      der.src = "./img/secreto1.png";
+      der.alt = "Secreto 1";
+      der.dataset.textoRuta = "personajes.secreto1";
     }
   } else {
     document.body.classList.add("modo-hub");
@@ -760,7 +775,8 @@ function renderSub7() {
 }
 function renderEasterEggs() {
   state.pantalla = "eastereggs";
-  aplicarEscena("hub");
+  const desbloqueado = window.Secretos ? window.Secretos.estaDesbloqueado() : false;
+  aplicarEscena(desbloqueado ? "secreto" : "hub");
   document.body.classList.remove("final-iluminado");
   actualizarProgreso();
   setStatus("");
@@ -976,6 +992,32 @@ function renderSub3() {
 
   vincularBotonVolverHome();
 
+  const cambiarPaginaManteniendoScroll = (nuevaPagina) => {
+    const yActual = window.scrollY;
+    const vaAImagen = nuevaPagina <= total;
+
+    if (vaAImagen) {
+      card.style.minHeight = `${card.offsetHeight}px`;
+    }
+
+    state.sub3Pagina = nuevaPagina;
+    renderSub3();
+    window.scrollTo({ top: yActual, behavior: "instant" });
+
+    if (vaAImagen) {
+      const img = card.querySelector(".sub3-page-img");
+      const liberarAlto = () => {
+        card.style.minHeight = "";
+      };
+      if (img && !img.complete) {
+        img.addEventListener("load", liberarAlto, { once: true });
+        img.addEventListener("error", liberarAlto, { once: true });
+      } else {
+        liberarAlto();
+      }
+    }
+  };
+
   document.getElementById("btnSub3Modo")?.addEventListener("click", () => {
     state.sub3Cascada = !state.sub3Cascada;
     renderSub3();
@@ -983,37 +1025,13 @@ function renderSub3() {
 
   document.getElementById("btnSub3Ant")?.addEventListener("click", () => {
     if (state.sub3Pagina > 1) {
-      state.sub3Pagina -= 1;
-      renderSub3();
-      subirALaTarjeta();
+      cambiarPaginaManteniendoScroll(state.sub3Pagina - 1);
     }
   });
 
   document.getElementById("btnSub3Sig")?.addEventListener("click", () => {
     if (state.sub3Pagina < totalConFinal) {
-      const yActual = window.scrollY;
-      const vaAImagen = state.sub3Pagina + 1 <= total;
-
-      if (vaAImagen) {
-        card.style.minHeight = `${card.offsetHeight}px`;
-      }
-
-      state.sub3Pagina += 1;
-      renderSub3();
-      window.scrollTo({ top: yActual, behavior: "instant" });
-
-      if (vaAImagen) {
-        const img = card.querySelector(".sub3-page-img");
-        const liberarAlto = () => {
-          card.style.minHeight = "";
-        };
-        if (img && !img.complete) {
-          img.addEventListener("load", liberarAlto, { once: true });
-          img.addEventListener("error", liberarAlto, { once: true });
-        } else {
-          liberarAlto();
-        }
-      }
+      cambiarPaginaManteniendoScroll(state.sub3Pagina + 1);
     } else {
       navegarA("#home");
     }
@@ -1022,7 +1040,6 @@ function renderSub3() {
   document.getElementById("btnSub3Arriba")?.addEventListener("click", () => subirALaTarjeta());
   document.getElementById("btnSub3Home")?.addEventListener("click", () => navegarA("#home"));
 }
-
 // ==========================================
 // 8. ARRANQUE
 // ==========================================

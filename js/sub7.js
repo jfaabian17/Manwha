@@ -20,7 +20,7 @@
   ];
 
   // ✏️ CONFIGURACIÓN DE RASPA Y GANA (raspa1 hasta raspa10 en ./img/)
-  const TOTAL_RASPA = 10;
+  const TOTAL_RASPA = 11;
   const RASPA_CARPETA = "./img/";
   const RASPA_EXTENSIONES = [".png", ".jpg", ".jpeg", ".webp"];
 

@@ -7,6 +7,13 @@
   const TOTAL_SECRETOS = 11;
   const PIN_SECRETO_CUPONERA = "1142718510";
 
+const MENSAJE_FINAL = {
+    badge: "Secreto final • 11/11",
+    titulo: "El final ✨",
+    mensaje: "Esto es todo, Mi Princesa.\n\nHasta aquí llega tu regalo de cumpleaños. No me quedan más sorpresas preparadas. Me da curiosidad saber qué estará pasando en los momentos en que leas esto, sabiendo que lo estoy escribiendo en diciembre y que esta página la empecé a escribir en noviembre.\n\n¿Sabes? Esta página empezó como un pequeño gesto de mi parte para preguntarte cuáles eran los productos de skincare que tú querías, pero después de que publicaras en tus estados que querías la línea de cebolla, me cagaste todo el plan. Pero para ese momento ya lo había terminado y me dio lástima borrar la página, así que, en vez de rendirme como hago con el 90 % de mis proyectos, preferí seguir, adaptarme y superar mis límites aquí y ahora, solo por ti, solo para ti. Mi Princesa.\n\nCreo que seguramente este será el único mensaje redactado de esta manera porque, sinceramente, estoy un poco agotado de hacer esto. Llevo un mes con esta página, claro, no todos los días, pero sí llevo demasiado tiempo con esto. Me da pereza saber que aún me falta ver cómo compro tus productos y cómo haré la caja. Sobre todo, me da pereza saber que tengo que hacer como 20 cubos. Sería gracioso que al final cambie de idea y no edite este texto, jaja.\n\nNo lo negaré, a este mensaje le cambié la redacción para que sea más extenso y que solo verlo dé la impresión de que te estoy diciendo demasiadas cosas, cuando realmente ya agoté todas mis ideas. Entre los textos que ya te puse en la página y las cartas que me falta redactarte en tu kit de milagros personalizado, no tengo ni la más mínima idea de cómo lo haré... Pero tal vez eso es lo lindo de ti: nunca sé qué pasará, pero doy por hecho que tú estás ahí. Porque para alguien que creció sin demasiados amigos y como hijo único que solo podía ver pasar los días en soledad y con sus padres, sin esperar nada de nadie, tal vez dar por hecho que seguirás conmigo es uno de los gestos más importantes que puedo tener hacia ti.\n\nTal vez a ti siempre te digo «tal vez» para no sonar tan cursi, a pesar de que amo las cursilerías. Tal vez uno de mis gestos más bonitos es demostrarte cuánto te quiero con estos regalos, dedicando tiempo y dinero, que son para mí las cosas más valiosas que tiene una persona. Porque te dedico mi tiempo y mi dinero sin esperar algo a cambio, sin esperar comprar tu compañía. Solamente lo hago para demostrarte cuánto me importas. No soy tan bueno haciéndolo y por eso aprovecho esta fecha del año para recordártelo: me importas demasiado.\n\nNo lo había notado, estoy escribiendo esto el 27/12, mi mes y tu día. ¡Qué hermoso, ¿no?! Esto no lo había planeado y aun así sucedió, jaja. Como tú, no eres el tipo de cosa o persona que se planea, eres del tipo que simplemente sucede. Y la verdad no podría estar más feliz que con tu compañía. Amo cada gesto tuyo, tus «shi», tus «bro», esa mirada tan única que tienes al burlarte de alguien, esa risa tan inconfundible que tienes, esa forma de hacer escándalo tan característica. Cosas que solo se ven de ti tras pasar mucho tiempo contigo, esas cosas de ti que no todas las personas han visto.\n\nEs triste, ¿sabes? Quería hacer este mensaje mucho más largo, tan largo como el que tú me diste en mi cumpleaños, pero ya me empiezo a quedar sin ideas para alargar innecesariamente ese mensaje, claro. Es gracioso cómo en todo este regalo, desde el momento en que toqué a tu puerta hasta el momento en que me despedí y tu mamá te obligó a darme un abrazo falso de cortesía por un regalo, no dejé mi nombre en ningún lugar. Por más que insistas, creo que será un hábito que jamás dejaré. Me gusta pensar que si algún día olvidas mi nombre, mi rostro y nuestros recuerdos, no puedas recurrir a mis regalos para recordarme. Me gusta saber que si no me conocen, no podrían dar conmigo solo viendo tus regalos. Me gusta pensar que no sabes quién es el único estúpido en todo el maldito mundo capaz de ser tan vago y, a la vez, tan obsesivo como para obligarse a sí mismo a superarse año tras año, para cada vez darte un regalo mejor usando la habilidad de turno que aprendí en estos últimos 10 meses.\n\nMe gusta pensar que tal vez seremos mejores amigos hasta la muerte.\n\nFeliz cumpleaños, Mi Princesa. Espero que la pases genial :3",
+    pd: ""
+  };
+
   // ✏️ ZONAS EXACTAS EN PORCENTAJE (0 a 1) SOBRE CADA IMAGEN
   // Puedes escribir Secretos.debugZonas() en la consola (F12) para ver los cuadros verdes en vivo y ajustarlos
 const ZONAS_SECRETAS = {
@@ -39,7 +46,11 @@ const ZONAS_SECRETAS = {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(encontrados));
     } catch {}
   }
-
+function resetearProgreso() {
+    encontrados = [];
+    guardarProgreso();
+    mostrarToast("Progreso reiniciado", false);
+  }
   function contar() {
     return encontrados.length;
   }
@@ -328,7 +339,7 @@ const ZONAS_SECRETAS = {
   // PANTALLA #home/#eastereggs (BLOQUEADA / DESBLOQUEADA)
   // ==========================================
   function renderPantalla(ctx) {
-    const { esc, botonVolverHomeHtml, vincularBotonVolverHome, navegarA, t } = ctx;
+    const { esc, parrafoHtml, botonVolverHomeHtml, vincularBotonVolverHome, navegarA, t } = ctx;
     const card = document.getElementById("mainCard");
     if (!card) return;
 
@@ -343,46 +354,45 @@ const ZONAS_SECRETAS = {
         </div>
         <div class="card-anim">
           ${botonVolverHomeHtml()}
-          <span class="card-badge">Acceso restringido</span>
-          <h2 class="card-title">Ruta Secreta 🔒</h2>
 
           <div class="secret-gate-box">
             <div class="secret-gate-icon" aria-hidden="true">🔒</div>
+            <h2 class="card-title" style="margin-bottom:8px;">Sigue buscando</h2>
             <div class="secret-gate-counter">${n} / ${TOTAL_SECRETOS}</div>
-            <div class="secret-gate-bar">
-              <div class="secret-gate-bar-fill" style="width:${pct}%"></div>
-            </div>
-            <p class="secret-gate-text">
-              Todavía te faltan <strong>${TOTAL_SECRETOS - n}</strong> secretos por encontrar para abrir esta página.
-            </p>
           </div>
 
           <button type="button" id="btnSecretosHome" class="secondary" style="width:100%;">
             ${esc(t("hub.volver"))}
           </button>
+          <button type="button" id="btnResetSecretos" class="secondary" style="width:100%;margin-top:10px;opacity:0.85;">
+            Reiniciar secretos (0/${TOTAL_SECRETOS})
+          </button>
         </div>
       `;
     } else {
-      // ✏️ AQUÍ DESPUÉS PUEDES PONER TU SORPRESA FINAL CUANDO DECIDAS QUÉ IRÁ
       card.innerHTML = `
         <div class="card-progress-track">
           <div class="card-progress-fill" style="width:100%"></div>
         </div>
         <div class="card-anim">
           ${botonVolverHomeHtml()}
-          <span class="card-badge">Desbloqueado • ${TOTAL_SECRETOS}/${TOTAL_SECRETOS}</span>
-          <h2 class="card-title">¡Lo lograste, mi princesa! 👑</h2>
+          <span class="card-badge">${esc(MENSAJE_FINAL.badge)}</span>
+          <h2 class="card-title">${esc(MENSAJE_FINAL.titulo)}</h2>
 
-          <div class="secret-gate-box">
-            <div class="secret-gate-icon" aria-hidden="true">✨</div>
-            <div class="secret-gate-counter">${TOTAL_SECRETOS} / ${TOTAL_SECRETOS}</div>
-            <p class="secret-gate-text">
-              Encontraste todos los secretos escondidos entre el regalo y la página.
-            </p>
+          <div class="secret-final-card">
+            <p class="secret-final-text">${parrafoHtml(MENSAJE_FINAL.mensaje)}</p>
+            ${
+              MENSAJE_FINAL.pd
+                ? `<p class="secret-final-pd">${esc(MENSAJE_FINAL.pd)}</p>`
+                : ""
+            }
           </div>
 
           <button type="button" id="btnSecretosHome" class="secondary" style="width:100%;">
             ${esc(t("hub.volver"))}
+          </button>
+          <button type="button" id="btnResetSecretos" class="secondary" style="width:100%;margin-top:10px;opacity:0.85;">
+            Reiniciar secretos (0/${TOTAL_SECRETOS})
           </button>
         </div>
       `;
@@ -390,6 +400,12 @@ const ZONAS_SECRETAS = {
 
     vincularBotonVolverHome();
     document.getElementById("btnSecretosHome")?.addEventListener("click", () => navegarA("#home"));
+    document.getElementById("btnResetSecretos")?.addEventListener("click", () => {
+      if (!window.confirm("¿Reiniciar el contador de secretos a 0/11?")) return;
+      resetearProgreso();
+      renderPantalla(ctx);
+      window.actualizarProgreso?.();
+    });
   }
 
   // ==========================================
@@ -453,7 +469,7 @@ const ZONAS_SECRETAS = {
     revisarVelas,
     renderPantalla,
     textoProgreso,
-    // Comandos útiles en consola (F12) para que tú pruebes:
+    estaDesbloqueado: () => contar() >= TOTAL_SECRETOS,
     ver: () => ({ total: `${contar()}/${TOTAL_SECRETOS}`, encontrados: [...encontrados] }),
     reset: () => {
       encontrados = [];
@@ -465,5 +481,6 @@ const ZONAS_SECRETAS = {
       actualizarCajasDebug();
       console.log("Debug de zonas:", debugActivo ? "ACTIVADO (cuadros verdes)" : "DESACTIVADO");
     }
+    
   };
 })();
